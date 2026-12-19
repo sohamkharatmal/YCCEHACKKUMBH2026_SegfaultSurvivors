@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail, User, AlertCircle, CheckCircle2, ArrowRight, Info } from 'lucide-react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, Lock, Mail, User, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { DnaLogo } from '../components/DnaLogo';
 
 export function SignUpPage() {
-  const { user, isConfigured, signUp } = useAuth();
+  const { user, signUp } = useAuth();
+  const navigate = useNavigate();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -38,8 +39,8 @@ export function SignUpPage() {
       return;
     }
 
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters long.');
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters long.');
       return;
     }
 
@@ -57,13 +58,18 @@ export function SignUpPage() {
       return;
     }
 
-    if (data?.user && !data.session) {
-      setSuccessMsg(
-        'Account created! Please check your email inbox to verify your address before logging in.'
-      );
-    } else {
-      setSuccessMsg('Account created successfully. Redirecting...');
-    }
+    // Redirect back to Login page so the user must sign in with their registered account
+    setSuccessMsg(
+      data?.message || 'Account created! Redirecting you to the login page...'
+    );
+    navigate('/login', {
+      replace: true,
+      state: {
+        registeredEmail: email.trim().toLowerCase(),
+        registeredName: fullName.trim(),
+        signupSuccess: true,
+      },
+    });
   };
 
   return (
@@ -98,31 +104,6 @@ export function SignUpPage() {
             Join PathoPredict to save sequence analyses and explore computational modules.
           </p>
         </div>
-
-        {!isConfigured && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '10px',
-              padding: '12px 14px',
-              borderRadius: '12px',
-              background: '#EAF5F1',
-              border: '1px solid rgba(8, 127, 115, 0.28)',
-              color: '#075B55',
-              fontSize: '0.84rem',
-              marginBottom: '20px',
-              lineHeight: 1.5,
-            }}
-          >
-            <Info size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div>
-              <strong>Supabase Auth Setup Required:</strong> Configure{' '}
-              <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in{' '}
-              <code>.env</code> to enable account registration.
-            </div>
-          </div>
-        )}
 
         {error && (
           <div
@@ -254,7 +235,7 @@ export function SignUpPage() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 8 characters"
+                placeholder="Minimum 6 characters"
                 className="input-field"
                 style={{ paddingLeft: '42px', paddingRight: '44px' }}
                 autoComplete="new-password"

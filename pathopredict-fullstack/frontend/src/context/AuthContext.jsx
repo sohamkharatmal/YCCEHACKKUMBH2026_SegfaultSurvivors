@@ -1,7 +1,45 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 const AuthContext = createContext(null);
+
+const TOKEN_STORAGE_KEY = 'pathopredict_auth_token';
+
+function getApiBase() {
+  const custom = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (custom) return custom.replace(/\/+$/, '');
+  return '';
+}
+
+function readStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_STORAGE_KEY) || sessionStorage.getItem(TOKEN_STORAGE_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+function storeToken(token, rememberMe = true) {
+  try {
+    if (rememberMe) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    } else {
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
+function clearToken() {
+  try {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -9,137 +47,150 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) {
+    let mounted = true;
+    const token = readStoredToken();
+    if (!token) {
       setLoading(false);
-      return;
+      return undefined;
     }
 
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
-      if (!mounted) return;
-      setSession(currentSession);
-      setUser(currentSession?.user ?? null);
-      setLoading(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!mounted) return;
-      setSession(nextSession);
-      setUser(nextSession?.user ?? null);
-      setLoading(false);
-    });
+    fetch(`${getApiBase()}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (res) => {
+        if (!mounted) return;
+        if (!res.ok) {
+          clearToken();
+          setUser(null);
+          setSession(null);
+          return;
+        }
+        const data = await res.json();
+        setUser(data.user);
+        setSession({ access_token: token });
+      })
+      .catch(() => {
+        if (!mounted) return;
+        // Keep loading complete cleanly if backend temporarily offline
+        setUser(null);
+        setSession(null);
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
 
     return () => {
       mounted = false;
-      subscription.unsubscribe();
     };
   }, []);
 
-  const signIn = async ({ email, password, rememberMe = true }) => {
-    if (!isSupabaseConfigured || !supabase) {
-      return {
-        error: {
-          message:
-            'Authentication backend is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.',
-        },
-      };
-    }
+  const signIn = useCallback(async ({ email, password, rememberMe = true }) => {
+    try {
+      const res = await fetch(`${getApiBase()}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+          remember_me: Boolean(rememberMe),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { error: { message: data?.detail || 'Unable to sign in. Please check your credentials.' } };
+      }
 
-    // Respect "Remember me" preference for session persistence marker
-    if (!rememberMe) {
-      sessionStorage.setItem('pathopredict_ephemeral_session', 'true');
-    } else {
-      sessionStorage.removeItem('pathopredict_ephemeral_session');
-    }
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-
-    return { data, error };
-  };
-
-  const signUp = async ({ fullName, email, password }) => {
-    if (!isSupabaseConfigured || !supabase) {
-      return {
-        error: {
-          message:
-            'Authentication backend is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.',
-        },
-      };
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: {
-          full_name: fullName.trim(),
-          role: 'Computational Researcher',
-        },
-      },
-    });
-
-    return { data, error };
-  };
-
-  const signOut = async () => {
-    if (!isSupabaseConfigured || !supabase) return { error: null };
-    sessionStorage.removeItem('pathopredict_ephemeral_session');
-    const { error } = await supabase.auth.signOut();
-    return { error };
-  };
-
-  const resetPassword = async (email) => {
-    if (!isSupabaseConfigured || !supabase) {
-      return {
-        error: {
-          message:
-            'Authentication backend is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.',
-        },
-      };
-    }
-
-    const { data, error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/login`,
-    });
-
-    return { data, error };
-  };
-
-  const updateProfile = async ({ fullName, affiliation, role }) => {
-    if (!isSupabaseConfigured || !supabase) {
-      return {
-        error: {
-          message: 'Authentication backend is not configured.',
-        },
-      };
-    }
-
-    const { data, error } = await supabase.auth.updateUser({
-      data: {
-        full_name: fullName.trim(),
-        affiliation: affiliation?.trim() || '',
-        role: role?.trim() || 'Computational Researcher',
-      },
-    });
-
-    if (!error && data?.user) {
+      storeToken(data.token, rememberMe);
+      setSession({ access_token: data.token, expires_at: data.expires_at });
       setUser(data.user);
+      return { data, error: null };
+    } catch {
+      return { error: { message: 'Could not reach the authentication server. Please try again.' } };
     }
+  }, []);
 
-    return { data, error };
-  };
+  /**
+   * Creates a new account in SQLite without auto-logging in, so the user
+   * returns to /login and signs in with their registered credentials.
+   */
+  const signUp = useCallback(async ({ fullName, email, password }) => {
+    try {
+      const res = await fetch(`${getApiBase()}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: fullName.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { data: null, error: { message: data?.detail || 'Unable to create account.' } };
+      }
+      return { data: { user: data.user, session: null, message: data.message }, error: null };
+    } catch {
+      return { data: null, error: { message: 'Could not reach the authentication server. Please try again.' } };
+    }
+  }, []);
+
+  const signOut = useCallback(async () => {
+    const token = readStoredToken();
+    clearToken();
+    setUser(null);
+    setSession(null);
+    if (token) {
+      fetch(`${getApiBase()}/api/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => {});
+    }
+    return { error: null };
+  }, []);
+
+  const resetPassword = useCallback(async () => {
+    return {
+      error: {
+        message:
+          'Self-service email reset links are not configured on this server. Please sign in with your registered password or update it from your Profile once logged in.',
+      },
+    };
+  }, []);
+
+  const updateProfile = useCallback(async ({ fullName, affiliation, role }) => {
+    const token = readStoredToken();
+    if (!token) {
+      return { error: { message: 'Please log in again to update your profile.' } };
+    }
+    try {
+      const res = await fetch(`${getApiBase()}/api/auth/profile`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          full_name: fullName.trim(),
+          affiliation: affiliation?.trim() || '',
+          role: role?.trim() || 'Computational Researcher',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { error: { message: data?.detail || 'Could not update profile.' } };
+      }
+      setUser(data.user);
+      return { data, error: null };
+    } catch {
+      return { error: { message: 'Network error while updating profile.' } };
+    }
+  }, []);
 
   const value = {
     user,
     session,
     loading,
-    isConfigured: isSupabaseConfigured,
+    isConfigured: true,
     signIn,
     signUp,
     signOut,

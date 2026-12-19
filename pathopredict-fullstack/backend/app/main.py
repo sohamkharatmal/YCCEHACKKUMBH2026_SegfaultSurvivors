@@ -5,24 +5,47 @@
 from __future__ import annotations
 
 import logging
+import re
+import sqlite3
 import uuid
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
 import numpy as np
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .auth import (
+    compute_expiry,
+    format_public_user,
+    generate_session_token,
+    hash_password,
+    verify_password,
+)
 from .config import (
     CORS_ORIGINS,
     DEFAULT_THREAT_THRESHOLD,
     FRONTEND_DIST,
     ORGAN_ORDER,
 )
-from .database import delete_analysis, get_analysis, init_db, list_analyses, save_analysis
+from .database import (
+    count_users,
+    create_session,
+    create_user,
+    delete_analysis,
+    delete_session,
+    get_analysis,
+    get_session_user,
+    get_user_by_email,
+    init_db,
+    list_analyses,
+    save_analysis,
+    update_user_password,
+    update_user_profile,
+)
 from .evaluation_data import CONSERVED_REGIONS, FASTA_PRESETS, MED02_EVALUATION_REPORT
 from .ml_pipeline import get_ml_engine
 from .pdf_generator import generate_complete_pdf_report
@@ -94,6 +117,159 @@ class SimulationRequest(BaseModel):
     organ_weights: Optional[Dict[str, float]] = None
 
 
+# -------------------- Auth Request Schemas & Endpoints --------------------
+EMAIL_REGEX = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+
+
+class SignUpRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=120)
+    email: str = Field(..., min_length=5, max_length=200)
+    password: str = Field(..., min_length=6, max_length=200)
+
+
+class LoginRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=200)
+    password: str = Field(..., min_length=1, max_length=200)
+    remember_me: bool = True
+
+
+class UpdateProfileRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=120)
+    affiliation: str = Field(default="", max_length=180)
+    role: str = Field(default="Computational Researcher", max_length=120)
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(..., min_length=1, max_length=200)
+    new_password: str = Field(..., min_length=6, max_length=200)
+
+
+def _extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
+    if not authorization:
+        return None
+    parts = authorization.strip().split(" ", 1)
+    if len(parts) == 2 and parts[0].lower() == "bearer":
+        return parts[1].strip()
+    return None
+
+
+def _require_auth_user(authorization: Optional[str]) -> Dict[str, Any]:
+    token = _extract_bearer_token(authorization)
+    if not token:
+        raise HTTPException(status_code=401, detail="Authentication required. Please log in.")
+    user_row = get_session_user(token)
+    if not user_row:
+        raise HTTPException(status_code=401, detail="Session expired or invalid. Please log in again.")
+    return user_row
+
+
+@app.post("/api/auth/signup", status_code=201)
+def auth_signup(req: SignUpRequest) -> Dict[str, Any]:
+    """Register a new user in SQLite. Does NOT auto-login — user must sign in on /login."""
+    clean_name = req.full_name.strip()
+    clean_email = req.email.strip().lower()
+    if len(clean_name) < 2:
+        raise HTTPException(status_code=400, detail="Full name must be at least 2 characters.")
+    if not EMAIL_REGEX.match(clean_email):
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+    if len(req.password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters long.")
+
+    existing = get_user_by_email(clean_email)
+    if existing:
+        raise HTTPException(
+            status_code=409,
+            detail="An account with this email is already registered. Please log in instead.",
+        )
+
+    pw_hash = hash_password(req.password)
+    try:
+        user_row = create_user(full_name=clean_name, email=clean_email, password_hash=pw_hash)
+    except sqlite3.IntegrityError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail="An account with this email is already registered. Please log in instead.",
+        ) from exc
+
+    return {
+        "message": "Account created successfully. Please sign in with your registered email and password.",
+        "user": format_public_user(user_row),
+    }
+
+
+@app.post("/api/auth/login")
+def auth_login(req: LoginRequest) -> Dict[str, Any]:
+    """Authenticate an existing registered user and issue a SQLite-backed session token."""
+    clean_email = req.email.strip().lower()
+    if not EMAIL_REGEX.match(clean_email):
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+
+    user_row = get_user_by_email(clean_email)
+    if not user_row:
+        raise HTTPException(
+            status_code=401,
+            detail="No registered account found for this email. Please create an account first.",
+        )
+    if not verify_password(req.password, user_row["password_hash"]):
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect password. Please try again.",
+        )
+
+    token = generate_session_token()
+    expires_at = compute_expiry(remember_me=req.remember_me)
+    create_session(token=token, user_id=user_row["id"], expires_at=expires_at)
+
+    return {
+        "token": token,
+        "expires_at": expires_at,
+        "user": format_public_user(user_row),
+    }
+
+
+@app.get("/api/auth/me")
+def auth_me(authorization: Optional[str] = Header(default=None)) -> Dict[str, Any]:
+    user_row = _require_auth_user(authorization)
+    return {"user": format_public_user(user_row)}
+
+
+@app.post("/api/auth/logout")
+def auth_logout(authorization: Optional[str] = Header(default=None)) -> Dict[str, Any]:
+    token = _extract_bearer_token(authorization)
+    if token:
+        delete_session(token)
+    return {"logged_out": True}
+
+
+@app.put("/api/auth/profile")
+def auth_update_profile(
+    req: UpdateProfileRequest,
+    authorization: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    user_row = _require_auth_user(authorization)
+    updated = update_user_profile(
+        user_id=user_row["id"],
+        full_name=req.full_name,
+        affiliation=req.affiliation,
+        role=req.role,
+    )
+    if not updated:
+        raise HTTPException(status_code=404, detail="User not found.")
+    return {"user": format_public_user(updated)}
+
+
+@app.put("/api/auth/password")
+def auth_change_password(
+    req: ChangePasswordRequest,
+    authorization: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    user_row = _require_auth_user(authorization)
+    if not verify_password(req.current_password, user_row["password_hash"]):
+        raise HTTPException(status_code=401, detail="Current password is incorrect.")
+    update_user_password(user_row["id"], hash_password(req.new_password))
+    return {"updated": True, "message": "Password updated successfully."}
+
+
 # -------------------- Health & Model Metadata --------------------
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
@@ -106,6 +282,8 @@ def health() -> Dict[str, Any]:
         },
         "embedding_mode": engine.embedding_mode,
         "organs": ORGAN_ORDER,
+        "auth_enabled": True,
+        "registered_users_count": count_users(),
         "load_errors": engine.load_errors,
     }
 

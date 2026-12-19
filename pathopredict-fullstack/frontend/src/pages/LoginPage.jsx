@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, Navigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail, AlertCircle, CheckCircle2, ArrowRight, Info } from 'lucide-react';
+import { Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { Eye, EyeOff, Lock, Mail, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { DnaLogo } from '../components/DnaLogo';
 
 export function LoginPage() {
-  const { user, isConfigured, signIn, resetPassword } = useAuth();
+  const { user, signIn, resetPassword } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const regState = location.state || {};
 
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(regState.registeredEmail || '');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -16,7 +18,11 @@ export function LoginPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState(
+    regState.signupSuccess
+      ? `Account created${regState.registeredName ? ` for ${regState.registeredName}` : ''}! Please sign in with your registered email and password.`
+      : ''
+  );
 
   if (user) {
     return <Navigate to="/dashboard" replace />;
@@ -97,31 +103,6 @@ export function LoginPage() {
               : 'Sign in to access your PathoPredict research workspace.'}
           </p>
         </div>
-
-        {!isConfigured && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '10px',
-              padding: '12px 14px',
-              borderRadius: '12px',
-              background: '#EAF5F1',
-              border: '1px solid rgba(8, 127, 115, 0.28)',
-              color: '#075B55',
-              fontSize: '0.84rem',
-              marginBottom: '20px',
-              lineHeight: 1.5,
-            }}
-          >
-            <Info size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div>
-              <strong>Supabase Auth Setup Required:</strong> Configure{' '}
-              <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in{' '}
-              <code>.env</code> to enable live authentication.
-            </div>
-          </div>
-        )}
 
         {error && (
           <div
