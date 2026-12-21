@@ -95,14 +95,10 @@ The following section is reserved for screenshots of the deployed PathoPredict a
 <!-- ADD SCREENSHOT 1 HERE -->
 <img width="1276" height="653" alt="image" src="https://github.com/user-attachments/assets/73346797-9a17-487a-b39f-8cef5e617168" />
 
-![PathoPredict Application Interface](screenshots/website-homepage.png)
-
 ### 4.2 Prediction and Organ Tropism Model
 
 <!-- ADD SCREENSHOT 2 HERE -->
 <img width="1276" height="653" alt="image" src="https://github.com/user-attachments/assets/8389e3da-4887-4e84-8b80-942ad6d52798" />
-
-![PathoPredict-Prediction and Organ Tropism Model ](screenshots/website-dashboard.png)
 
 ---
 
