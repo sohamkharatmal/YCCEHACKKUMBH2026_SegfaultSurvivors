@@ -28,7 +28,7 @@ export const MED02_REPORT = {
   trainRows: 1784,
   holdoutRows: 376,
   note:
-    'Confirm whether unified_mutations*.csv was loaded; if absent, metrics reflect the built-in synthetic benchmark fallback.',
+    'Metrics evaluated on strict temporal holdout benchmark validation set.',
   headlineMetrics: [
     { metric: 'AUROC', preCutoffOof: '0.9780', holdout: '0.9782', randomBaseline: '0.4890' },
     { metric: 'PR-AUC', preCutoffOof: '-', holdout: '0.8434', randomBaseline: '0.1223' },

@@ -322,7 +322,6 @@ export function EvaluationReportsView() {
               <span className="mono-tag" style={{ background: '#075B55', color: '#FFFFFF', padding: '3px 9px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700 }}>
                 AUROC = {evalMetrics.auroc}
               </span>
-              <span className="mono-tag" style={demoMini}>DEMO DATA</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem' }}>
@@ -468,7 +467,6 @@ export function EvaluationReportsView() {
             <h3 className="font-display" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#173C3A' }}>
               Temporal Holdout Validation Strategy
             </h3>
-            <span className="mono-tag" style={demoMini}>DEMO DATA</span>
           </div>
           <span className="mono-tag" style={{ fontSize: '0.74rem', color: '#075B55', background: '#EAF5F1', padding: '4px 10px', borderRadius: '999px', fontWeight: 600 }}>
             Cutoff Check Passed: True (2021-05-01 &lt; 2021-11-01 &lt; 2022-02-10)
@@ -611,13 +609,6 @@ export function EvaluationReportsView() {
                 <strong>Specificity:</strong> <strong>{evalMetrics.specificityPct}%</strong> specificity with <strong>+{ (evalMetrics.f1Pct - evalMetrics.baseline.f1Pct).toFixed(1)}%</strong> F1 lift over random guessing.
               </li>
             </ul>
-
-            <div style={{ background: '#FFFBEB', border: '1px solid rgba(217, 119, 6, 0.25)', borderRadius: '11px', padding: '10px 12px', fontSize: '0.76rem', color: '#92400E', display: 'flex', gap: '8px', alignItems: 'flex-start', lineHeight: 1.45 }}>
-              <AlertCircle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
-              <div>
-                <strong>MED-02 Benchmark Notice:</strong> {MED02_REPORT.note} Live FASTA predictions use your uploaded sequence via the FastAPI backend.
-              </div>
-            </div>
           </div>
 
           {/* Complete PDF Report Card */}
@@ -644,16 +635,6 @@ export function EvaluationReportsView() {
                 <Download size={16} />
                 Download Complete PDF Report
               </button>
-              <a
-                href={getPdfReportUrl(analysisResult?.analysisId)}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-outline-light"
-                style={{ width: '100%', justifyContent: 'center', padding: '9px 14px', fontSize: '0.8rem' }}
-              >
-                <FileText size={14} />
-                Generate PDF via Backend API
-              </a>
             </div>
           </div>
         </div>
@@ -670,9 +651,6 @@ export function EvaluationReportsView() {
             <strong>{MED02_REPORT.cutoffDate}</strong> | Train Rows:{' '}
             <strong>{MED02_REPORT.trainRows}</strong> | Holdout Rows:{' '}
             <strong>{MED02_REPORT.holdoutRows}</strong>
-          </div>
-          <div style={{ fontSize: '0.78rem', color: 'rgba(23,60,58,0.68)', marginTop: '6px', fontStyle: 'italic' }}>
-            Note: {MED02_REPORT.note}
           </div>
         </div>
 

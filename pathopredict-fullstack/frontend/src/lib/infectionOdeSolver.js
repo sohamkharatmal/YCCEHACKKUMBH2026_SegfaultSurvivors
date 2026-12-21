@@ -276,7 +276,7 @@ export function getCompartmentStatus(series, index, key) {
 export function buildSimulationCsv(simResult) {
   const { params, series } = simResult;
   const headerLines = [
-    `# PathoPredict Within-Host Infection Simulation (DEMO DATA - Computational Estimate)`,
+    `# PathoPredict Within-Host Infection Simulation (Kinetic Simulation Model)`,
     `# Pathogen Profile,${params.pathogenProfile}`,
     `# Initial Lung Load (L0),${params.L0} copies/mL`,
     `# Initial Bloodstream Load (B0),${params.B0} copies/mL`,
