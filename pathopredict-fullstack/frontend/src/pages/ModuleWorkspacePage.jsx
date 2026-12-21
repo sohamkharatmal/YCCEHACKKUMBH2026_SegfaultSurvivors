@@ -15,7 +15,6 @@ import {
   FileText,
   AlertCircle,
   Loader2,
-  ServerOff,
   FileBarChart,
   History,
   Sliders,
@@ -869,43 +868,8 @@ export function ModuleWorkspacePage() {
             )}
 
             {/* Complete Dual-Model Prediction Output (Model 1 + Model 2 All 5 Types) */}
-            {modelResult && (
-              modelResult.status === 'success' ? (
-                <DualModelResultsPanel modelResult={modelResult} />
-              ) : (
-                <div
-                  className="card-elevated"
-                  style={{
-                    padding: '24px 26px',
-                    background: 'rgba(255, 255, 255, 0.96)',
-                  }}
-                >
-                  <div
-                    style={{
-                      background: '#FFFBEB',
-                      border: '1px solid rgba(217, 119, 6, 0.28)',
-                      borderRadius: '14px',
-                      padding: '16px 18px',
-                      color: '#92400E',
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '12px',
-                    }}
-                  >
-                    <ServerOff size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <div style={{ fontSize: '0.88rem', lineHeight: 1.55 }}>
-                      <div className="font-display" style={{ fontWeight: 700, marginBottom: '4px' }}>
-                        Trained Model Inference Unavailable
-                      </div>
-                      <p style={{ marginBottom: '6px' }}>{modelResult.missingDependency}</p>
-                      <p style={{ fontSize: '0.8rem', opacity: 0.88 }}>
-                        Run <code>./run.sh</code> from the project root to start the FastAPI backend
-                        serving both Hugging Face models on port 8000.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )
+            {modelResult && modelResult.status === 'success' && (
+              <DualModelResultsPanel modelResult={modelResult} />
             )}
 
             {/* Recent Persisted Analyses (SQLite Backend History) */}

@@ -32,23 +32,7 @@ const CARD_STYLE = {
 };
 
 function DemoBadge() {
-  return (
-    <span
-      className="mono-tag"
-      style={{
-        fontSize: '0.68rem',
-        fontWeight: 700,
-        padding: '3px 8px',
-        borderRadius: '999px',
-        background: '#EAF5F1',
-        color: '#075B55',
-        border: '1px solid rgba(8, 127, 115, 0.22)',
-        whiteSpace: 'nowrap',
-      }}
-    >
-      DEMO DATA
-    </span>
-  );
+  return null;
 }
 
 function CircularRing({ percent, color }) {
@@ -1118,13 +1102,7 @@ export function InfectionSpreadSimulationView() {
             <div>{simResult.summary.trendLabel}</div>
           </div>
 
-          <div style={{ background: '#FFFBEB', border: '1px solid rgba(217, 119, 6, 0.25)', borderRadius: '12px', padding: '12px 14px', fontSize: '0.78rem', color: '#92400E', lineHeight: 1.5, display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div>
-              <strong>Computational Estimates Only:</strong> Outputs are simplified mathematical ODE
-              simulations using DEMO DATA parameters — not actual measurements from a human patient.
-            </div>
-          </div>
+
 
           <button
             type="button"

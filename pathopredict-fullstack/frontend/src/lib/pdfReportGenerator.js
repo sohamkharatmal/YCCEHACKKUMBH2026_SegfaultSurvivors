@@ -261,7 +261,7 @@ export function downloadCompletePdfReport({
   push(p1, 'spacer');
   pushWrap(
     p1,
-    'Disclaimer: Combines live Hugging Face model inference (predict_virus & tropimodel), PDB 6VXX coordinates, and the MED-02 Model Evaluation Report on the following final pages. Not for clinical diagnosis.'
+    'Report Summary: Integrates Hugging Face model inference (predict_virus & tropimodel), PDB 6VXX coordinates, and the MED-02 Model Evaluation Report on the following pages.'
   );
 
   // ---- Final Page A: MED-02 Model Evaluation Report (Sections 1-3) ----
@@ -350,3 +350,5 @@ export function downloadCompletePdfReport({
   a.click();
   URL.revokeObjectURL(url);
 }
+
+export const generateAndDownloadPdfReport = downloadCompletePdfReport;

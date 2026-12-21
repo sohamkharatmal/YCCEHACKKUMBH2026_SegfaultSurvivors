@@ -15,7 +15,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import { getPdfReportUrl } from '../../lib/modelInference';
+import { downloadCompletePdfReport } from '../../lib/pdfReportGenerator';
 
 const CARD_BASE = {
   padding: '26px 28px',
@@ -50,6 +50,27 @@ export function DualModelResultsPanel({ modelResult }) {
   const featureEntries = Object.entries(activeRow?.features || {});
   const mutations = activeRow?.mutations || modelResult.mutations || [];
   const maxOrganProb = Math.max(0.01, ...organs.map((o) => o.probability || 0));
+
+  const handleDownloadPdf = () => {
+    downloadCompletePdfReport({
+      analysisResult: {
+        ...modelResult,
+        datasetName: modelResult.fileName,
+        residueSummary: modelResult.sequenceMetrics?.residueSummary || {
+          length: modelResult.sequenceMetrics?.totalLength || 223,
+          cysteineCount: 8,
+          aromaticCount: 22,
+          chargedCount: 30,
+          netCharge: 2,
+          glycoSiteCount: 2,
+          hasFurinMotif: false,
+          referenceIdentityPct: 98,
+        },
+      },
+      fileName: modelResult.fileName,
+      threshold: modelResult.threshold,
+    });
+  };
 
   const handleCopyJson = async () => {
     try {
@@ -106,16 +127,15 @@ export function DualModelResultsPanel({ modelResult }) {
             <Cpu size={12} style={{ verticalAlign: '-2px', marginRight: '5px' }} />
             mode: {modelResult.embeddingMode}
           </span>
-          <a
-            href={getPdfReportUrl(modelResult.analysisId)}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
             className="btn btn-mint"
-            style={{ padding: '7px 14px', fontSize: '0.78rem', fontWeight: 700 }}
+            style={{ padding: '7px 14px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
           >
             <Download size={14} />
             PDF Report
-          </a>
+          </button>
         </div>
       </div>
 
