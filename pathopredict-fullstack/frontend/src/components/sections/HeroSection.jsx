@@ -127,7 +127,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="eyebrow eyebrow-dark">
+            <span className="eyebrow eyebrow-dark subtle-text-drift">
               <Sparkles size={14} />
               Computational Pathogen Research
             </span>
@@ -149,13 +149,7 @@ export function HeroSection() {
             }}
           >
             Understanding Pathogens.{' '}
-            <span
-              style={{
-                background: 'linear-gradient(120deg, #BDE5DC 0%, #FFFFFF 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
+            <span className="hero-text-shimmer">
               Exploring What&apos;s Within.
             </span>
           </motion.h1>
