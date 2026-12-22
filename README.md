@@ -441,3 +441,5 @@ The project is presented strictly as an educational and experimental research in
 **Developed by Team Segfault Survivors | HackKumbh 2026**
 
 **Project MED-02 – PathoPredict**
+### Future Improvements
+The project can be enhanced with improved documentation and a more user-friendly interface.
