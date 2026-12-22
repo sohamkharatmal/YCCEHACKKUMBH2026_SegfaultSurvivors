@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { UploadCloud, GitCompare, HeartPulse, Eye, ArrowRight } from 'lucide-react';
 import { HOW_IT_WORKS_STEPS } from '../../data/platformData';
 import { Card3D } from '../Card3D';
@@ -14,13 +15,19 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="section-pad" style={{ background: '#FFFFFF' }}>
       <div className="container">
-        <div className="section-header centered">
+        <motion.div
+          className="section-header centered"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="eyebrow">Workflow</span>
           <h2 className="section-title">How It Works</h2>
           <p className="section-subtitle">
             From FASTA sequence input to 3D structural and kinetic analysis.
           </p>
-        </div>
+        </motion.div>
 
         <div
           className="how-grid"

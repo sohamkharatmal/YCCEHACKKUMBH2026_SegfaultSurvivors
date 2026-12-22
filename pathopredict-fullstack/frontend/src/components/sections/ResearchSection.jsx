@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { GitBranch, Network, Shield } from 'lucide-react';
 import { RESEARCH_AREAS } from '../../data/platformData';
 import { Card3D } from '../Card3D';
@@ -19,13 +20,19 @@ export function ResearchSection() {
       }}
     >
       <div className="container">
-        <div className="section-header centered">
+        <motion.div
+          className="section-header centered"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="eyebrow">Research &amp; Innovation</span>
           <h2 className="section-title">Scientific Domains of Exploration</h2>
           <p className="section-subtitle">
             Three core pillars of pathogen biology and target analysis.
           </p>
-        </div>
+        </motion.div>
 
         <div
           style={{

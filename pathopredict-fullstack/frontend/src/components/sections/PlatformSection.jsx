@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Dna, Scan, Activity, Box, ShieldCheck, ArrowRight } from 'lucide-react';
 import { PLATFORM_MODULES } from '../../data/platformData';
 import { Card3D } from '../Card3D';
@@ -20,14 +21,20 @@ export function PlatformSection() {
       style={{ backgroundColor: '#EAF5F1' }}
     >
       <div className="container">
-        <div className="section-header centered">
+        <motion.div
+          className="section-header centered"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="eyebrow">Platform &amp; Capabilities</span>
           <h2 className="section-title">Six Integrated Research Modules</h2>
           <p className="section-subtitle">
             Dedicated modules for sequence inspection, receptor tropism, kinetic simulation, and
             3D structural exploration.
           </p>
-        </div>
+        </motion.div>
 
         <div
           style={{

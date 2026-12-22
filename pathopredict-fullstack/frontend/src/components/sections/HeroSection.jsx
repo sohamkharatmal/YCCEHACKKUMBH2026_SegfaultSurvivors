@@ -123,67 +123,78 @@ export function HeroSection() {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div style={{ maxWidth: '610px' }}>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="eyebrow eyebrow-dark">
               <Sparkles size={14} />
               Computational Pathogen Research
             </span>
+          </motion.div>
 
-            <h1
-              className="font-display"
+          <motion.h1
+            className="font-display"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              fontSize: 'clamp(2.35rem, 4.5vw, 3.7rem)',
+              lineHeight: 1.08,
+              fontWeight: 800,
+              marginTop: '20px',
+              marginBottom: '22px',
+              color: '#FFFFFF',
+              textShadow: '0 4px 24px rgba(4, 34, 30, 0.35)',
+            }}
+          >
+            Understanding Pathogens.{' '}
+            <span
               style={{
-                fontSize: 'clamp(2.35rem, 4.5vw, 3.7rem)',
-                lineHeight: 1.08,
-                fontWeight: 800,
-                marginTop: '20px',
-                marginBottom: '22px',
-                color: '#FFFFFF',
-                textShadow: '0 4px 24px rgba(4, 34, 30, 0.35)',
+                background: 'linear-gradient(120deg, #BDE5DC 0%, #FFFFFF 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
               }}
             >
-              Understanding Pathogens.{' '}
-              <span
-                style={{
-                  background: 'linear-gradient(120deg, #BDE5DC 0%, #FFFFFF 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                Exploring What&apos;s Within.
-              </span>
-            </h1>
+              Exploring What&apos;s Within.
+            </span>
+          </motion.h1>
 
-            <p
-              style={{
-                fontSize: 'clamp(1.02rem, 1.3vw, 1.14rem)',
-                color: 'rgba(234, 245, 241, 0.92)',
-                lineHeight: 1.72,
-                maxWidth: '560px',
-                marginBottom: '34px',
-                textShadow: '0 2px 14px rgba(4, 34, 30, 0.35)',
-              }}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              fontSize: 'clamp(1.02rem, 1.3vw, 1.14rem)',
+              color: 'rgba(234, 245, 241, 0.92)',
+              lineHeight: 1.72,
+              maxWidth: '560px',
+              marginBottom: '34px',
+              textShadow: '0 2px 14px rgba(4, 34, 30, 0.35)',
+            }}
+          >
+            Explore pathogen mutations, host organ susceptibility, protein structure, and
+            infection dynamics in one workspace.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}
+          >
+            <Link to="/platform" className="btn btn-mint">
+              Explore Platform
+              <ArrowRight size={17} />
+            </Link>
+            <button
+              type="button"
+              onClick={() => scrollToSection('platform')}
+              className="btn btn-outline-light"
             >
-              Explore pathogen mutations, host organ susceptibility, protein structure, and
-              infection dynamics in one workspace.
-            </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-              <Link to="/platform" className="btn btn-mint">
-                Explore Platform
-                <ArrowRight size={17} />
-              </Link>
-              <button
-                type="button"
-                onClick={() => scrollToSection('platform')}
-                className="btn btn-outline-light"
-              >
-                <Compass size={17} />
-                Explore Capabilities
-              </button>
-            </div>
+              <Compass size={17} />
+              Explore Capabilities
+            </button>
           </motion.div>
         </div>
       </div>
