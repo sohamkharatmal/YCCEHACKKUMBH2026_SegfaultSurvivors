@@ -1016,10 +1016,6 @@ export function InfectionSpreadSimulationView() {
               );
             })}
           </div>
-
-          <p style={{ fontSize: '0.76rem', color: 'rgba(23, 60, 58, 0.65)', textAlign: 'center', lineHeight: 1.45 }}>
-            Effective transfer rates dynamically scale with the Organ Transfer Rate (k) slider.
-          </p>
         </div>
 
         {/* Column 3: Simulation Summary & CSV Export */}
@@ -1032,11 +1028,7 @@ export function InfectionSpreadSimulationView() {
                   Simulation Summary
                 </h3>
               </div>
-              <p style={{ fontSize: '0.78rem', color: 'rgba(23, 60, 58, 0.68)', marginTop: '2px' }}>
-                Computed metrics from the RK4 solver
-              </p>
             </div>
-            <DemoBadge />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>

@@ -183,15 +183,6 @@ export function EvaluationReportsView() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             <button
               type="button"
-              onClick={() => setShowAudit((v) => !v)}
-              className="btn btn-outline-light"
-              style={{ padding: '8px 13px', fontSize: '0.8rem' }}
-            >
-              <ShieldCheck size={14} />
-              {showAudit ? 'Hide Leakage Audit' : 'Leakage Audit'}
-            </button>
-            <button
-              type="button"
               onClick={handleExportJson}
               className="btn btn-outline-light"
               style={{ padding: '8px 13px', fontSize: '0.8rem' }}
@@ -211,30 +202,6 @@ export function EvaluationReportsView() {
           </div>
         </div>
       </div>
-
-      {showAudit && (
-        <div
-          style={{
-            ...CARD_STYLE,
-            padding: '16px 22px',
-            borderLeft: '5px solid #087F73',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '12px',
-            fontSize: '0.84rem',
-            color: '#173C3A',
-          }}
-        >
-          <div>
-            <strong>Temporal Leakage Audit (MED-02 Strict Split):</strong> Zero overlap between pre-cutoff
-            training sequences (&le; {MED02_REPORT.zeroLeakageAudit.maxTrainDate}, n={EVAL_METADATA.trainCount}) and
-            post-cutoff holdout sequences (&ge; {MED02_REPORT.zeroLeakageAudit.minHoldoutDate}, n={EVAL_METADATA.testCount}).
-          </div>
-          <span className="mono-tag" style={{ color: '#087F73', fontWeight: 700 }}>PASS (True)</span>
-        </div>
-      )}
 
       {/* 2. Six Key Metric Cards */}
       <div
@@ -606,13 +573,10 @@ export function EvaluationReportsView() {
               <span className="font-display" style={{ fontWeight: 700, fontSize: '1.04rem' }}>
                 Complete Pipeline PDF Report
               </span>
-              <span className="mono-tag" style={{ fontSize: '0.7rem', background: 'rgba(255,255,255,0.16)', padding: '3px 8px', borderRadius: '999px' }}>
-                PDF 1.4
-              </span>
             </div>
             <p style={{ fontSize: '0.8rem', color: 'rgba(234, 245, 241, 0.88)', lineHeight: 1.5, marginBottom: '14px' }}>
-              Downloads a structured PDF summarizing your FASTA sequence metrics, Organ Tropism
-              scores, RK4 simulation, PDB 6VXX structure, conserved regions, and evaluation metrics.
+              Download a PDF report with your sequence metrics, organ tropism, simulation, 3D
+              structure, and evaluation results.
             </p>
             <div style={{ display: 'grid', gap: '8px' }}>
               <button
@@ -635,12 +599,6 @@ export function EvaluationReportsView() {
           <h3 className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1E4E79' }}>
             {MED02_REPORT.title}
           </h3>
-          <div style={{ fontSize: '0.82rem', color: 'rgba(23,60,58,0.78)', marginTop: '4px' }}>
-            Generated: <strong>{MED02_REPORT.generatedUtc}</strong> | Strict Temporal Cutoff:{' '}
-            <strong>{MED02_REPORT.cutoffDate}</strong> | Train Rows:{' '}
-            <strong>{MED02_REPORT.trainRows}</strong> | Holdout Rows:{' '}
-            <strong>{MED02_REPORT.holdoutRows}</strong>
-          </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>

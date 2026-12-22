@@ -235,87 +235,6 @@ export function DualModelResultsPanel({ modelResult }) {
           </table>
         </div>
 
-        {/* Ensemble Component Breakdown + 9-Feature Contract */}
-        {activeRow && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '18px' }}>
-            {/* Ensemble Components */}
-            <div style={{ background: '#F8FCFA', borderRadius: '16px', padding: '16px 18px', border: '1px solid rgba(8,127,115,0.14)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '12px' }}>
-                <Layers size={15} color="#087F73" />
-                <span className="mono-tag" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#075B55' }}>
-                  ENSEMBLE COMPONENT PROBABILITIES
-                </span>
-              </div>
-              <div style={{ display: 'grid', gap: '11px' }}>
-                {Object.entries(componentProbs).map(([name, info]) => {
-                  const pct = Math.max(0, Math.min(100, (info.probability || 0) * 100));
-                  const isBlend = name === 'WeightedBlend';
-                  return (
-                    <div key={name}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: isBlend ? 800 : 600, color: isBlend ? '#075B55' : '#173C3A' }}>
-                          {isBlend ? 'Weighted Blend (Final)' : name}{' '}
-                          <span className="mono-tag" style={{ fontSize: '0.72rem', color: 'rgba(23,60,58,0.6)' }}>
-                            w={Number(info.weight).toFixed(2)}
-                          </span>
-                        </span>
-                        <span className="mono-tag" style={{ fontWeight: 700, color: '#075B55' }}>
-                          {Number(info.probability).toFixed(4)} ({pct.toFixed(2)}%)
-                        </span>
-                      </div>
-                      <div style={{ height: '8px', background: 'rgba(7,91,85,0.1)', borderRadius: '999px', overflow: 'hidden' }}>
-                        <div
-                          style={{
-                            width: `${Math.max(pct, 1.5)}%`,
-                            height: '100%',
-                            background: isBlend
-                              ? 'linear-gradient(90deg, #075B55 0%, #14B8A6 100%)'
-                              : '#087F73',
-                            borderRadius: '999px',
-                            transition: 'width 0.35s ease',
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 9 Feature Contract */}
-            <div style={{ background: '#F8FCFA', borderRadius: '16px', padding: '16px 18px', border: '1px solid rgba(8,127,115,0.14)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <span className="mono-tag" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#075B55' }}>
-                  MED-02 FEATURE CONTRACT (9 FEATURES)
-                </span>
-                <span className="mono-tag" style={{ fontSize: '0.7rem', color: 'rgba(23,60,58,0.65)' }}>
-                  id={activeRow.reference_identity_pct ?? 0}%
-                </span>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
-                {featureEntries.map(([fname, val]) => (
-                  <div
-                    key={fname}
-                    style={{
-                      background: '#FFFFFF',
-                      borderRadius: '10px',
-                      padding: '8px 10px',
-                      border: '1px solid rgba(8,127,115,0.12)',
-                    }}
-                  >
-                    <div className="mono-tag" style={{ fontSize: '0.67rem', color: 'rgba(23,60,58,0.62)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={fname}>
-                      {fname}
-                    </div>
-                    <div className="mono-tag" style={{ fontWeight: 800, color: '#075B55', fontSize: '0.9rem', marginTop: '2px' }}>
-                      {Number(val).toFixed(4)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Detected Mutations */}
         {mutations.length > 0 && (
           <div style={{ marginTop: '18px', background: '#F8FCFA', borderRadius: '16px', padding: '16px 18px', border: '1px solid rgba(8,127,115,0.14)' }}>
@@ -437,9 +356,6 @@ export function DualModelResultsPanel({ modelResult }) {
                   <div className="font-display" style={{ fontSize: '1.75rem', fontWeight: 800, color: risk.text, lineHeight: 1.1 }}>
                     {Number(pct).toFixed(1)}%
                   </div>
-                  <div style={{ fontSize: '0.73rem', color: 'rgba(23,60,58,0.68)', marginTop: '2px' }}>
-                    Platt-calibrated: <strong>{Number(calPct).toFixed(1)}%</strong>
-                  </div>
                 </div>
 
                 {/* Bar with Threshold Marker */}
@@ -467,31 +383,9 @@ export function DualModelResultsPanel({ modelResult }) {
                   />
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'rgba(23,60,58,0.72)' }}>
-                  <span className="mono-tag">thr={Number(org.threshold).toFixed(2)}</span>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', fontSize: '0.74rem', color: 'rgba(23,60,58,0.72)' }}>
                   <span style={{ fontWeight: 700, color: risk.text }}>{org.risk_label}</span>
                 </div>
-
-                {/* Per-Fold Breakdown */}
-                <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '8px 9px', border: '1px solid rgba(8,127,115,0.1)' }}>
-                  <div className="mono-tag" style={{ fontSize: '0.63rem', color: 'rgba(23,60,58,0.58)', marginBottom: '4px' }}>
-                    5-FOLD PROBABILITIES
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '3px', fontSize: '0.66rem', textAlign: 'center' }}>
-                    {(org.per_fold_probabilities || []).map((fp, i) => (
-                      <div key={i} style={{ background: '#EAF5F1', borderRadius: '4px', padding: '2px 0' }}>
-                        <div style={{ color: 'rgba(23,60,58,0.55)', fontSize: '0.58rem' }}>F{i + 1}</div>
-                        <div className="mono-tag" style={{ fontWeight: 700, color: '#075B55' }}>{(fp * 100).toFixed(0)}%</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {org.model_oof_metrics?.oof_auroc && (
-                  <div className="mono-tag" style={{ fontSize: '0.66rem', color: 'rgba(23,60,58,0.62)' }}>
-                    OOF AUROC {org.model_oof_metrics.oof_auroc.toFixed(3)} · F1 {org.model_oof_metrics.oof_f1_tuned?.toFixed(3)}
-                  </div>
-                )}
               </div>
             );
           })}
