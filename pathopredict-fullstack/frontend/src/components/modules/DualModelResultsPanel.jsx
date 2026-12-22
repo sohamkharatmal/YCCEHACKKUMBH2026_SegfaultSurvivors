@@ -2,18 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Copy,
-  Check,
   Cpu,
   Download,
   ExternalLink,
   Layers,
   Scan,
   ShieldAlert,
-  Sparkles,
 } from 'lucide-react';
 import { downloadCompletePdfReport } from '../../lib/pdfReportGenerator';
 
@@ -35,8 +29,6 @@ const RISK_BADGE_COLORS = {
 
 export function DualModelResultsPanel({ modelResult }) {
   const [selectedRecordIdx, setSelectedRecordIdx] = useState(0);
-  const [showRawJson, setShowRawJson] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   if (!modelResult || modelResult.status !== 'success') return null;
 
@@ -70,16 +62,6 @@ export function DualModelResultsPanel({ modelResult }) {
       fileName: modelResult.fileName,
       threshold: modelResult.threshold,
     });
-  };
-
-  const handleCopyJson = async () => {
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(modelResult.rawPayload, null, 2));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Ignore clipboard failure
-    }
   };
 
   return (
@@ -572,93 +554,6 @@ export function DualModelResultsPanel({ modelResult }) {
               })}
           </div>
         </div>
-
-        {/* Transparency Note */}
-        <div
-          style={{
-            marginTop: '14px',
-            background: '#FFFBEB',
-            border: '1px solid rgba(217,119,6,0.26)',
-            borderRadius: '12px',
-            padding: '10px 14px',
-            fontSize: '0.78rem',
-            color: '#92400E',
-            display: 'flex',
-            gap: '8px',
-            alignItems: 'flex-start',
-            lineHeight: 1.5,
-          }}
-        >
-          <Sparkles size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
-          <div>
-            <strong>Model Execution Transparency:</strong> {modelResult.embeddingNote} Both{' '}
-            <code>med02_ensemble.joblib</code> and <code>tropical.joblib</code> are executed live in Python.
-            Note that <code>tropical.joblib</code> metadata reports{' '}
-            <code>data_origins: synthetic_smoke_test (n=72)</code>.
-          </div>
-        </div>
-      </div>
-
-      {/* ==================== FULL RAW JSON OUTPUT ==================== */}
-      <div style={{ ...CARD_BASE, padding: '18px 24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-          <button
-            type="button"
-            onClick={() => setShowRawJson((v) => !v)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: 'none',
-              border: 'none',
-              color: '#075B55',
-              fontWeight: 700,
-              fontSize: '0.92rem',
-              padding: 0,
-            }}
-          >
-            {showRawJson ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-            <span>View Complete Raw Model Output (JSON)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyJson}
-            className="btn btn-outline-dark"
-            style={{ padding: '6px 12px', fontSize: '0.78rem' }}
-          >
-            {copied ? <Check size={14} color="#087F73" /> : <Copy size={14} />}
-            {copied ? 'Copied!' : 'Copy Full JSON'}
-          </button>
-        </div>
-
-        {showRawJson && (
-          <pre
-            className="mono-tag"
-            style={{
-              marginTop: '14px',
-              maxHeight: '420px',
-              overflow: 'auto',
-              background: '#0F2927',
-              color: '#BDE5DC',
-              padding: '16px',
-              borderRadius: '14px',
-              fontSize: '0.76rem',
-              lineHeight: 1.5,
-              marginBottom: 0,
-            }}
-          >
-            {JSON.stringify(modelResult.rawPayload, null, 2)}
-          </pre>
-        )}
-      </div>
-
-      {/* Quick Sync Check */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#BDE5DC', fontSize: '0.82rem', paddingLeft: '6px' }}>
-        <CheckCircle2 size={15} />
-        <span>
-          Both model outputs are synced to Organ Tropism Mapping (3D body view) and Evaluation &amp; Reports PDF export.
-        </span>
       </div>
     </div>
   );

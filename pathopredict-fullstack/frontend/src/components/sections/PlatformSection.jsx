@@ -22,7 +22,7 @@ export function PlatformSection() {
       <div className="container">
         <div className="section-header centered">
           <span className="eyebrow">Platform &amp; Capabilities</span>
-          <h2 className="section-title">Five Integrated Research Modules</h2>
+          <h2 className="section-title">Six Integrated Research Modules</h2>
           <p className="section-subtitle">
             Each computational module provides dedicated analytical views for sequence inspection,
             receptor tropism, kinetic simulation, and structural protein exploration.

@@ -126,9 +126,8 @@ export function Footer() {
               Research Scope
             </h4>
             <p style={{ color: 'rgba(234, 245, 241, 0.76)', fontSize: '0.88rem', lineHeight: 1.65 }}>
-              Designed for computational biology exploration and visual research workflows. Outputs
-              and simulations are illustrative models and do not constitute clinical or diagnostic
-              advice.
+              Built for computational biology exploration, sequence analysis, and interactive 3D
+              pathogen research workflows.
             </p>
           </div>
         </div>

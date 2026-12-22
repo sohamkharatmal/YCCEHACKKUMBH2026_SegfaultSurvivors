@@ -24,7 +24,7 @@ export function ResearchSection() {
           <h2 className="section-title">Scientific Domains of Exploration</h2>
           <p className="section-subtitle">
             PathoPredict supports exploratory computational research across three foundational
-            pillars of pathogen biology without making clinical or diagnostic claims.
+            pillars of pathogen biology.
           </p>
         </div>
 
