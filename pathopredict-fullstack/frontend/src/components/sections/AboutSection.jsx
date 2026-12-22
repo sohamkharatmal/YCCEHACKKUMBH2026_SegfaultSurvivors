@@ -5,7 +5,7 @@ import { ABOUT_HIGHLIGHTS } from '../../data/platformData';
 import { Canvas3DWrapper } from '../three/Canvas3DWrapper';
 import { AboutMolecularScene } from '../three/AboutMolecularScene';
 import { Card3D } from '../Card3D';
-import { LetterReveal, LineWordReveal } from '../TextReveal';
+import { LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   Dna,
@@ -132,9 +132,11 @@ export function AboutSection() {
           >
             <span className="eyebrow">About PathoPredict</span>
             <h2 className="section-title">
-              <LetterReveal
+              <LineWordReveal
                 text="Integrated Computational Biology for Pathogen Research"
-                charStagger={0.022}
+                delay={0.05}
+                wordStagger={0.08}
+                duration={0.65}
               />
             </h2>
             <p

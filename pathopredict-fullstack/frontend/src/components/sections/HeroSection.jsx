@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { Canvas3DWrapper } from '../three/Canvas3DWrapper';
 import { HeroAnatomyScene } from '../three/HeroAnatomyScene';
-import { LetterReveal, LineWordReveal } from '../TextReveal';
+import { LineWordReveal } from '../TextReveal';
 
 function HeroPathogenFallback() {
   return (
@@ -146,17 +146,18 @@ export function HeroSection() {
               textShadow: '0 4px 24px rgba(4, 34, 30, 0.35)',
             }}
           >
-            <LetterReveal
+            <LineWordReveal
               text="Understanding Pathogens."
               useViewport={false}
               delay={0.08}
-              charStagger={0.03}
+              wordStagger={0.12}
+              duration={0.65}
             />{' '}
             <motion.span
               className="hero-text-shimmer"
-              initial={{ opacity: 0, y: 12, filter: 'blur(2px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.75, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
             >
               Exploring What&apos;s Within.
             </motion.span>
@@ -175,15 +176,16 @@ export function HeroSection() {
             <LineWordReveal
               text="Explore pathogen mutations, host organ susceptibility, protein structure, and infection dynamics in one workspace."
               useViewport={false}
-              delay={0.95}
-              wordStagger={0.045}
+              delay={0.65}
+              wordStagger={0.055}
+              duration={0.6}
             />
           </p>
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 1.15, ease: [0.22, 1, 0.36, 1] }}
             style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}
           >
             <Link to="/platform" className="btn btn-mint">

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { UploadCloud, GitCompare, HeartPulse, Eye, ArrowRight } from 'lucide-react';
 import { HOW_IT_WORKS_STEPS } from '../../data/platformData';
 import { Card3D } from '../Card3D';
-import { LetterReveal, LineWordReveal } from '../TextReveal';
+import { LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   UploadCloud,
@@ -25,7 +25,12 @@ export function HowItWorks() {
         >
           <span className="eyebrow">Workflow</span>
           <h2 className="section-title">
-            <LetterReveal text="How It Works" charStagger={0.032} />
+            <LineWordReveal
+              text="How It Works"
+              delay={0.05}
+              wordStagger={0.11}
+              duration={0.65}
+            />
           </h2>
           <p className="section-subtitle">
             <LineWordReveal

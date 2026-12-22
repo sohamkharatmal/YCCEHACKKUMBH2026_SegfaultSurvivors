@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { GitBranch, Network, Shield } from 'lucide-react';
 import { RESEARCH_AREAS } from '../../data/platformData';
 import { Card3D } from '../Card3D';
-import { LetterReveal, LineWordReveal } from '../TextReveal';
+import { LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   GitBranch,
@@ -30,7 +30,12 @@ export function ResearchSection() {
         >
           <span className="eyebrow">Research &amp; Innovation</span>
           <h2 className="section-title">
-            <LetterReveal text="Scientific Domains of Exploration" charStagger={0.025} />
+            <LineWordReveal
+              text="Scientific Domains of Exploration"
+              delay={0.05}
+              wordStagger={0.09}
+              duration={0.65}
+            />
           </h2>
           <p className="section-subtitle">
             <LineWordReveal
