@@ -32,7 +32,7 @@ The project aims to make computational biology predictions more accessible throu
 
 The PathoPredict web application is deployed on Netlify.
 
-**Live Application:** [Open PathoPredict](https://6b29781f6565404aed841463--ycce-new2-segfaultsurvivors.netlify.app/)
+**Live Application:** [Open PathoPredict](https://yccehackkumbh2026-segfaultsurvivors.netlify.app/)
 
 Users can access the deployed application directly through the link above and explore its available functionalities.
 
