@@ -86,10 +86,6 @@ export function OrganTropismMapView() {
             <Lock size={28} />
           </div>
 
-          <span className="eyebrow" style={{ marginBottom: '12px' }}>
-            Pipeline Dependency Required
-          </span>
-
           <h2
             className="font-display"
             style={{ fontSize: '1.65rem', color: '#173C3A', fontWeight: 700, marginBottom: '12px' }}
@@ -102,72 +98,11 @@ export function OrganTropismMapView() {
               color: 'rgba(23, 60, 58, 0.74)',
               fontSize: '0.96rem',
               lineHeight: 1.65,
-              marginBottom: '28px',
+              marginBottom: '26px',
             }}
           >
-            To ensure all organ susceptibility scores and host-receptor interactions are derived
-            strictly from your analyzed pathogen sequence, please complete FASTA upload and Mutation
-            Analysis first.
+            Upload and analyse a FASTA sequence first to view organ tropism scores.
           </p>
-
-          {/* Pipeline Status Checklist */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '12px',
-              marginBottom: '28px',
-              textAlign: 'left',
-            }}
-          >
-            <div
-              style={{
-                background: '#EAF5F1',
-                padding: '14px 16px',
-                borderRadius: '14px',
-                border: '1px solid rgba(8, 127, 115, 0.16)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-              }}
-            >
-              {fastaUploaded ? (
-                <CheckCircle2 size={20} color="#087F73" />
-              ) : (
-                <Clock size={20} color="#D97706" />
-              )}
-              <div>
-                <div style={{ fontSize: '0.8rem', color: 'rgba(23, 60, 58, 0.65)', fontWeight: 600 }}>
-                  Step 1 · FASTA Dataset
-                </div>
-                <div style={{ fontSize: '0.92rem', color: '#173C3A', fontWeight: 700 }}>
-                  {fastaUploaded ? 'Sequence Loaded' : 'Pending Upload / Selection'}
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{
-                background: '#EAF5F1',
-                padding: '14px 16px',
-                borderRadius: '14px',
-                border: '1px solid rgba(8, 127, 115, 0.16)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-              }}
-            >
-              <Clock size={20} color="#D97706" />
-              <div>
-                <div style={{ fontSize: '0.8rem', color: 'rgba(23, 60, 58, 0.65)', fontWeight: 600 }}>
-                  Step 2 · Mutation Analysis
-                </div>
-                <div style={{ fontSize: '0.92rem', color: '#173C3A', fontWeight: 700 }}>
-                  Pending Execution
-                </div>
-              </div>
-            </div>
-          </div>
 
           <Link to="/modules/mutation-analysis" className="btn btn-primary">
             <Dna size={17} />

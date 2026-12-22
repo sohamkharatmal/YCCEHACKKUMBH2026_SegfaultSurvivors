@@ -20,11 +20,11 @@ export const RISK_COLORS = {
   },
   moderate: {
     label: 'Moderate Risk',
-    hex: '#D97706',
-    emissive: '#F59E0B',
-    bg: '#FFFBEB',
-    border: 'rgba(217, 119, 6, 0.28)',
-    text: '#92400E',
+    hex: '#0D9488',
+    emissive: '#14B8A6',
+    bg: '#F0FDFA',
+    border: 'rgba(13, 148, 136, 0.28)',
+    text: '#0F766E',
   },
   low: {
     label: 'Low Risk',

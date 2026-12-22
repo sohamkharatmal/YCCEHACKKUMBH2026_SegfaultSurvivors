@@ -485,7 +485,7 @@ export function EvaluationReportsView() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               <span className="mono-tag" style={cmPill('#EAF5F1', '#075B55')}>TP: {evalMetrics.tp}</span>
-              <span className="mono-tag" style={cmPill('#FFFBEB', '#92400E')}>FP: {evalMetrics.fp}</span>
+              <span className="mono-tag" style={cmPill('#F1F5F9', '#334155')}>FP: {evalMetrics.fp}</span>
               <span className="mono-tag" style={cmPill('#F1F5F9', '#334155')}>TN: {evalMetrics.tn}</span>
               <span className="mono-tag" style={cmPill('#FEF2F2', '#991B1B')}>FN: {evalMetrics.fn}</span>
             </div>

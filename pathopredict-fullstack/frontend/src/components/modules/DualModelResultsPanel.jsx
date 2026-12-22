@@ -23,7 +23,7 @@ const CARD_BASE = {
 
 const RISK_BADGE_COLORS = {
   high: { bg: '#FEF2F2', text: '#991B1B', border: 'rgba(220,38,38,0.28)', bar: '#DC2626' },
-  moderate: { bg: '#FFFBEB', text: '#92400E', border: 'rgba(217,119,6,0.28)', bar: '#D97706' },
+  moderate: { bg: '#F0FDFA', text: '#0F766E', border: 'rgba(13,148,136,0.28)', bar: '#0D9488' },
   low: { bg: '#EAF5F1', text: '#075B55', border: 'rgba(8,127,115,0.26)', bar: '#087F73' },
 };
 
