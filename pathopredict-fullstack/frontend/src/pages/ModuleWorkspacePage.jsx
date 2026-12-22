@@ -446,30 +446,28 @@ export function ModuleWorkspacePage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '10px 16px',
-              borderRadius: '14px',
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(189, 229, 220, 0.25)',
-              fontSize: '0.84rem',
-              color: '#EAF5F1',
-            }}
-          >
-            <Info size={16} color="#BDE5DC" />
-            <span>
-              {isMutationPage
-                ? uploadedFileName
+          {(isMutationPage ? uploadedFileName : analyzed) && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '10px 16px',
+                borderRadius: '14px',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(189, 229, 220, 0.25)',
+                fontSize: '0.84rem',
+                color: '#EAF5F1',
+              }}
+            >
+              <Info size={16} color="#BDE5DC" />
+              <span>
+                {isMutationPage
                   ? `Uploaded: ${uploadedFileName}`
-                  : 'Awaiting User FASTA Upload'
-                : analyzed
-                  ? `Active Dataset: ${analysisResult.datasetName}`
-                  : 'HPA/GTEx & Sequence Pipeline'}
-            </span>
-          </div>
+                  : `Active Dataset: ${analysisResult.datasetName}`}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Module Switcher Tabs */}

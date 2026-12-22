@@ -148,7 +148,7 @@ export function ProteinVisualisationView() {
               Protein Sequence &amp; Domain Visualization
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'rgba(23, 60, 58, 0.72)', marginTop: '4px' }}>
-              Verified 3D reference: <strong>RCSB PDB 6VXX</strong> (2.80 Å (Cryo-EM))
+              RCSB PDB 6VXX · Cryo-EM 2.80 Å
             </p>
           </div>
 

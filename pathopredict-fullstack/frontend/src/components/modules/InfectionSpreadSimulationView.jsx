@@ -238,8 +238,7 @@ export function InfectionSpreadSimulationView() {
             Within-Host Infection Simulation
           </h2>
           <p style={{ color: 'rgba(234, 245, 241, 0.85)', fontSize: '0.92rem', marginTop: '6px', lineHeight: 1.55 }}>
-            Coupled ODE compartment model simulating within-host pathogen load trajectories across
-            lung, liver, kidney, and systemic bloodstream
+            Within-host pathogen load trajectories across lung, liver, kidney, and bloodstream.
           </p>
         </div>
 
@@ -267,36 +266,6 @@ export function InfectionSpreadSimulationView() {
                 </option>
               ))}
             </select>
-
-            <span
-              className="mono-tag"
-              style={{
-                padding: '6px 12px',
-                borderRadius: '999px',
-                background: 'rgba(255, 255, 255, 0.1)',
-                border: '1px solid rgba(189, 229, 220, 0.22)',
-                fontSize: '0.76rem',
-                color: '#BDE5DC',
-              }}
-            >
-              Model: Coupled ODE (RK4)
-            </span>
-
-            <span
-              className="mono-tag"
-              style={{
-                padding: '6px 12px',
-                borderRadius: '999px',
-                background: 'rgba(94, 234, 212, 0.16)',
-                border: '1px solid rgba(94, 234, 212, 0.35)',
-                fontSize: '0.76rem',
-                color: '#EAF5F1',
-              }}
-            >
-              Status: {isPlaying ? 'Playing' : 'Ready'}
-            </span>
-
-            <DemoBadge />
           </div>
 
           {/* Action Buttons */}

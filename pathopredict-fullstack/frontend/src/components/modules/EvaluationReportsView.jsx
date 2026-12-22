@@ -178,17 +178,6 @@ export function EvaluationReportsView() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'flex-end' }}>
             <span className="mono-tag" style={headerBadge}>{EVAL_METADATA.modelName}</span>
             <span className="mono-tag" style={headerBadge}>{EVAL_METADATA.splitLabel}</span>
-            <span className="mono-tag" style={headerBadge}>{EVAL_METADATA.date}</span>
-            <span
-              className="mono-tag"
-              style={{
-                ...headerBadge,
-                background: 'rgba(94, 234, 212, 0.18)',
-                borderColor: 'rgba(94, 234, 212, 0.4)',
-              }}
-            >
-              MED-02 REPORT
-            </span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -252,7 +241,7 @@ export function EvaluationReportsView() {
         className="eval-kpi-grid"
         style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '16px' }}
       >
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>AUROC</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.auroc.toFixed(3)}</div>
@@ -261,7 +250,7 @@ export function EvaluationReportsView() {
           <RingBadge label={`${Math.round(evalMetrics.auroc * 100)}%`} percent={evalMetrics.auroc * 100} />
         </div>
 
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>RECALL</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.recallPct}%</div>
@@ -270,7 +259,7 @@ export function EvaluationReportsView() {
           <RingBadge label={`${Math.round(evalMetrics.recallPct)}%`} percent={evalMetrics.recallPct} />
         </div>
 
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>PRECISION</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.precisionPct}%</div>
@@ -279,7 +268,7 @@ export function EvaluationReportsView() {
           <RingBadge label={`${Math.round(evalMetrics.precisionPct)}%`} percent={evalMetrics.precisionPct} />
         </div>
 
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>F1 SCORE</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.f1Pct}%</div>
@@ -288,7 +277,7 @@ export function EvaluationReportsView() {
           <RingBadge label={`${Math.round(evalMetrics.f1Pct)}%`} percent={evalMetrics.f1Pct} />
         </div>
 
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>TOTAL EVAL SAMPLES</div>
             <div className="font-display" style={kpiNum}>{EVAL_METADATA.testCount}</div>
@@ -297,7 +286,7 @@ export function EvaluationReportsView() {
           <RingBadge label={`n=${EVAL_METADATA.testCount}`} percent={100} color="#075B55" />
         </div>
 
-        <div style={kpiCardStyle}>
+        <div className="card-3d-pop" style={kpiCardStyle}>
           <div>
             <div className="mono-tag" style={kpiLabel}>VS RANDOM BASELINE</div>
             <div className="font-display" style={kpiNum}>+{evalMetrics.aurocLift}</div>

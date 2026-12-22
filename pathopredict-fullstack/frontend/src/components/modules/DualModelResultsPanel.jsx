@@ -83,25 +83,13 @@ export function DualModelResultsPanel({ modelResult }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '0.84rem' }}>
           <span style={pipePill}>1. FASTA Parsed</span>
           <ArrowRight size={14} color="#5EEAD4" />
-          <a
-            href="https://huggingface.co/Sohaaam/predict_virus"
-            target="_blank"
-            rel="noreferrer"
-            style={{ ...pipePill, background: 'rgba(94, 234, 212, 0.18)', borderColor: 'rgba(94, 234, 212, 0.45)' }}
-          >
-            2. Model 1: predict_virus
-            <ExternalLink size={12} />
-          </a>
+          <span style={{ ...pipePill, background: 'rgba(94, 234, 212, 0.18)', borderColor: 'rgba(94, 234, 212, 0.45)' }}>
+            2. Threat Scoring
+          </span>
           <ArrowRight size={14} color="#5EEAD4" />
-          <a
-            href="https://huggingface.co/Sohaaam/tropimodel"
-            target="_blank"
-            rel="noreferrer"
-            style={{ ...pipePill, background: 'rgba(94, 234, 212, 0.18)', borderColor: 'rgba(94, 234, 212, 0.45)' }}
-          >
-            3. Model 2: tropimodel (5 Types)
-            <ExternalLink size={12} />
-          </a>
+          <span style={{ ...pipePill, background: 'rgba(94, 234, 212, 0.18)', borderColor: 'rgba(94, 234, 212, 0.45)' }}>
+            3. 5-Organ Tropism
+          </span>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
@@ -155,7 +143,7 @@ export function DualModelResultsPanel({ modelResult }) {
               </span>
             </div>
             <h2 className="font-display" style={{ fontSize: '1.26rem', color: '#173C3A', fontWeight: 800 }}>
-              MED-02 Threat Ensemble — Complete Prediction Output
+              Threat &amp; Immune-Escape Prediction
             </h2>
           </div>
 
