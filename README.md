@@ -4,7 +4,7 @@
 
 **Project:** MED-02 – Segfault Survivors  
 **Platform:** PathoPredict  
-**Domain:** Computational Virology, Bioinformatics, Microbiology and Systems Biology
+**Domain:** Computational Virology,Bioinformatics,Microbiology and SystemsBiology
 
 ---
 
