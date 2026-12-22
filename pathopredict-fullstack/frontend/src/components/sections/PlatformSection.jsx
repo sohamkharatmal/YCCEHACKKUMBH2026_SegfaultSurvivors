@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Dna, Scan, Activity, Box, ShieldCheck, ArrowRight } from 'lucide-react';
 import { PLATFORM_MODULES } from '../../data/platformData';
 import { Card3D } from '../Card3D';
+import { LetterReveal, LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   Dna,
@@ -29,10 +30,15 @@ export function PlatformSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="eyebrow">Platform &amp; Capabilities</span>
-          <h2 className="section-title">Six Integrated Research Modules</h2>
+          <h2 className="section-title">
+            <LetterReveal text="Six Integrated Research Modules" charStagger={0.024} />
+          </h2>
           <p className="section-subtitle">
-            Dedicated modules for sequence inspection, receptor tropism, kinetic simulation, and
-            3D structural exploration.
+            <LineWordReveal
+              text="Dedicated modules for sequence inspection, receptor tropism, kinetic simulation, and 3D structural exploration."
+              delay={0.2}
+              wordStagger={0.04}
+            />
           </p>
         </motion.div>
 

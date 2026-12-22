@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { UploadCloud, GitCompare, HeartPulse, Eye, ArrowRight } from 'lucide-react';
 import { HOW_IT_WORKS_STEPS } from '../../data/platformData';
 import { Card3D } from '../Card3D';
+import { LetterReveal, LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   UploadCloud,
@@ -23,9 +24,15 @@ export function HowItWorks() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="eyebrow">Workflow</span>
-          <h2 className="section-title">How It Works</h2>
+          <h2 className="section-title">
+            <LetterReveal text="How It Works" charStagger={0.032} />
+          </h2>
           <p className="section-subtitle">
-            From FASTA sequence input to 3D structural and kinetic analysis.
+            <LineWordReveal
+              text="From FASTA sequence input to 3D structural and kinetic analysis."
+              delay={0.2}
+              wordStagger={0.045}
+            />
           </p>
         </motion.div>
 

@@ -5,6 +5,7 @@ import { ABOUT_HIGHLIGHTS } from '../../data/platformData';
 import { Canvas3DWrapper } from '../three/Canvas3DWrapper';
 import { AboutMolecularScene } from '../three/AboutMolecularScene';
 import { Card3D } from '../Card3D';
+import { LetterReveal, LineWordReveal } from '../TextReveal';
 
 const iconMap = {
   Dna,
@@ -131,7 +132,10 @@ export function AboutSection() {
           >
             <span className="eyebrow">About PathoPredict</span>
             <h2 className="section-title">
-              Integrated Computational Biology for Pathogen Research
+              <LetterReveal
+                text="Integrated Computational Biology for Pathogen Research"
+                charStagger={0.022}
+              />
             </h2>
             <p
               style={{
@@ -141,8 +145,11 @@ export function AboutSection() {
                 marginBottom: '30px',
               }}
             >
-              Uniting FASTA sequence analysis, organ tropism mapping, and interactive 3D
-              visualisation in one workspace.
+              <LineWordReveal
+                text="Uniting FASTA sequence analysis, organ tropism mapping, and interactive 3D visualisation in one workspace."
+                delay={0.25}
+                wordStagger={0.04}
+              />
             </p>
 
             <div style={{ display: 'grid', gap: '16px' }}>

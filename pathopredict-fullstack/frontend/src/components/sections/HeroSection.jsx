@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { Canvas3DWrapper } from '../three/Canvas3DWrapper';
 import { HeroAnatomyScene } from '../three/HeroAnatomyScene';
+import { LetterReveal, LineWordReveal } from '../TextReveal';
 
 function HeroPathogenFallback() {
   return (
@@ -133,11 +134,8 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          <motion.h1
+          <h1
             className="font-display"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             style={{
               fontSize: 'clamp(2.35rem, 4.5vw, 3.7rem)',
               lineHeight: 1.08,
@@ -148,16 +146,23 @@ export function HeroSection() {
               textShadow: '0 4px 24px rgba(4, 34, 30, 0.35)',
             }}
           >
-            Understanding Pathogens.{' '}
-            <span className="hero-text-shimmer">
+            <LetterReveal
+              text="Understanding Pathogens."
+              useViewport={false}
+              delay={0.08}
+              charStagger={0.03}
+            />{' '}
+            <motion.span
+              className="hero-text-shimmer"
+              initial={{ opacity: 0, y: 12, filter: 'blur(2px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.75, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            >
               Exploring What&apos;s Within.
-            </span>
-          </motion.h1>
+            </motion.span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          <p
             style={{
               fontSize: 'clamp(1.02rem, 1.3vw, 1.14rem)',
               color: 'rgba(234, 245, 241, 0.92)',
@@ -167,14 +172,18 @@ export function HeroSection() {
               textShadow: '0 2px 14px rgba(4, 34, 30, 0.35)',
             }}
           >
-            Explore pathogen mutations, host organ susceptibility, protein structure, and
-            infection dynamics in one workspace.
-          </motion.p>
+            <LineWordReveal
+              text="Explore pathogen mutations, host organ susceptibility, protein structure, and infection dynamics in one workspace."
+              useViewport={false}
+              delay={0.95}
+              wordStagger={0.045}
+            />
+          </p>
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
             style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}
           >
             <Link to="/platform" className="btn btn-mint">
