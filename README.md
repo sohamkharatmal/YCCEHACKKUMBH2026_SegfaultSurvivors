@@ -1,10 +1,10 @@
-# MED-02 | PathoPredict – Predictive Pathogen Escape, Host Entry & Organ Tropism Simulator
+# MED-02 | PathoPredict – Predictive Pathogen Escape, Host Entry & Organ Tropism Simulator.
 
-### HackKumbh 2026 | MedTech | Software-Based Research Prototype
+### HackKumbh 2026 | MedTech | Software-Based Research Prototype.
 
-**Project:** MED-02 – Segfault Survivors  
-**Platform:** PathoPredict  
-**Domain:** Computational Virology,Bioinformatics,Microbiology and SystemsBiology
+**Project:** MED-02 – Segfault Survivors.  
+**Platform:** PathoPredict.  
+**Domain:** Computational Virology,Bioinformatics,Microbiology and SystemsBiology.
 
 ---
 
