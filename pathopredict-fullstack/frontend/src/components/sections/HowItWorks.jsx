@@ -34,9 +34,9 @@ export function HowItWorks() {
           </h2>
           <p className="section-subtitle">
             <LineWordReveal
-              text="From FASTA sequence input to 3D structural and kinetic analysis."
+              text="Upload a FASTA sequence, inspect detected variants and domain shifts, map predicted affinity across host organs, and explore 3D structures and infection trajectories in four steps."
               delay={0.2}
-              wordStagger={0.045}
+              wordStagger={0.038}
             />
           </p>
         </motion.div>

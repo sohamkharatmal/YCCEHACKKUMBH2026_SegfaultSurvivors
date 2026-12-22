@@ -148,9 +148,9 @@ export function AboutSection() {
               }}
             >
               <LineWordReveal
-                text="Uniting FASTA sequence analysis, organ tropism mapping, and interactive 3D visualisation in one workspace."
-                delay={0.25}
-                wordStagger={0.04}
+                text="PathoPredict brings together FASTA sequence parsing, multi-organ tropism mapping, and interactive 3D molecular visualisation so you can inspect variants, receptor pathways, and structural targets in one unified workspace."
+                delay={0.2}
+                wordStagger={0.038}
               />
             </p>
 

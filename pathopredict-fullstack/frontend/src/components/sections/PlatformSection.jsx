@@ -40,9 +40,9 @@ export function PlatformSection() {
           </h2>
           <p className="section-subtitle">
             <LineWordReveal
-              text="Dedicated modules for sequence inspection, receptor tropism, kinetic simulation, and 3D structural exploration."
+              text="Each module focuses on a distinct stage of pathogen analysis—from residue-level sequence inspection and organ susceptibility mapping to infection kinetics, 3D protein folding, and target discovery."
               delay={0.2}
-              wordStagger={0.04}
+              wordStagger={0.038}
             />
           </p>
         </motion.div>

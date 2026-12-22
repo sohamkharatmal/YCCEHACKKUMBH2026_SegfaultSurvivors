@@ -39,9 +39,9 @@ export function ResearchSection() {
           </h2>
           <p className="section-subtitle">
             <LineWordReveal
-              text="Three core pillars of pathogen biology and target analysis."
-              delay={0.22}
-              wordStagger={0.045}
+              text="Explore how pathogen mutations evolve across lineages, interact with host cellular receptors, and reveal conserved structural regions for downstream target discovery."
+              delay={0.2}
+              wordStagger={0.038}
             />
           </p>
         </motion.div>

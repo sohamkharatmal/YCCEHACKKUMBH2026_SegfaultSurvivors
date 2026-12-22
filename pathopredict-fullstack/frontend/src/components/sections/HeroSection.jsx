@@ -174,10 +174,10 @@ export function HeroSection() {
             }}
           >
             <LineWordReveal
-              text="Explore pathogen mutations, host organ susceptibility, protein structure, and infection dynamics in one workspace."
+              text="Explore pathogen mutations, host organ susceptibility, 3D protein structure, and within-host infection dynamics from a single FASTA sequence in one interactive workspace."
               useViewport={false}
               delay={0.65}
-              wordStagger={0.055}
+              wordStagger={0.05}
               duration={0.6}
             />
           </p>
