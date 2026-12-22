@@ -4,6 +4,7 @@ import { Dna, Scan, Microscope, CheckCircle2 } from 'lucide-react';
 import { ABOUT_HIGHLIGHTS } from '../../data/platformData';
 import { Canvas3DWrapper } from '../three/Canvas3DWrapper';
 import { AboutMolecularScene } from '../three/AboutMolecularScene';
+import { Card3D } from '../Card3D';
 
 const iconMap = {
   Dna,
@@ -140,17 +141,18 @@ export function AboutSection() {
                 marginBottom: '30px',
               }}
             >
-              PathoPredict is a computational research platform designed to explore pathogen
-              mutations, host-organ interactions and infection progression. It brings biological
-              sequence analysis and visual research tools together in one integrated environment.
+              Uniting FASTA sequence analysis, organ tropism mapping, and interactive 3D
+              visualisation in one workspace.
             </p>
 
             <div style={{ display: 'grid', gap: '16px' }}>
-              {ABOUT_HIGHLIGHTS.map((item) => {
+              {ABOUT_HIGHLIGHTS.map((item, idx) => {
                 const Icon = iconMap[item.icon] || Dna;
                 return (
-                  <div
+                  <Card3D
                     key={item.id}
+                    delay={idx * 0.08}
+                    maxTilt={4}
                     style={{
                       display: 'flex',
                       alignItems: 'flex-start',
@@ -205,7 +207,7 @@ export function AboutSection() {
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </Card3D>
                 );
               })}
             </div>

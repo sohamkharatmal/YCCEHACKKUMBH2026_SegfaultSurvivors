@@ -313,7 +313,7 @@ export function EvaluationReportsView() {
         style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: '20px' }}
       >
         {/* Left: Interactive ROC Curve */}
-        <div style={{ ...CARD_STYLE, padding: '24px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <h3 className="font-display" style={{ fontSize: '1.12rem', fontWeight: 700, color: '#173C3A' }}>
@@ -400,7 +400,7 @@ export function EvaluationReportsView() {
         </div>
 
         {/* Right: Model vs. Random Baseline Grouped Bar Chart */}
-        <div style={{ ...CARD_STYLE, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
             <div>
               <h3 className="font-display" style={{ fontSize: '1.12rem', fontWeight: 700, color: '#173C3A' }}>
@@ -461,7 +461,7 @@ export function EvaluationReportsView() {
       </div>
 
       {/* 4. Temporal Holdout Validation Strategy */}
-      <div style={{ ...CARD_STYLE, padding: '22px 26px' }}>
+      <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '22px 26px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <h3 className="font-display" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#173C3A' }}>
@@ -516,7 +516,7 @@ export function EvaluationReportsView() {
         style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: '20px', alignItems: 'start' }}
       >
         {/* Left: Compact Evaluation Results Table */}
-        <div style={{ ...CARD_STYLE, padding: '24px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
             <div>
               <h3 className="font-display" style={{ fontSize: '1.12rem', fontWeight: 700, color: '#173C3A' }}>
@@ -592,7 +592,7 @@ export function EvaluationReportsView() {
 
         {/* Right: Concise Conclusions & Complete PDF Report Download */}
         <div style={{ display: 'grid', gap: '18px' }}>
-          <div style={{ ...CARD_STYLE, padding: '22px', display: 'grid', gap: '12px' }}>
+          <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '22px', display: 'grid', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 700, color: '#075B55', fontSize: '0.96rem' }}>
               <CheckCircle2 size={16} />
               <span>Model Evaluation Summary</span>
@@ -612,7 +612,7 @@ export function EvaluationReportsView() {
           </div>
 
           {/* Complete PDF Report Card */}
-          <div style={{ ...CARD_STYLE, padding: '22px', background: 'linear-gradient(145deg, #075B55 0%, #087F73 100%)', color: '#FFFFFF' }}>
+          <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '22px', background: 'linear-gradient(145deg, #075B55 0%, #087F73 100%)', color: '#FFFFFF' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span className="font-display" style={{ fontWeight: 700, fontSize: '1.04rem' }}>
                 Complete Pipeline PDF Report
@@ -641,7 +641,7 @@ export function EvaluationReportsView() {
       </div>
 
       {/* 5.5. Complete MED-02 Model Evaluation Report (from attached PDF) */}
-      <div style={{ ...CARD_STYLE, padding: '26px 28px', display: 'grid', gap: '20px' }}>
+      <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '26px 28px', display: 'grid', gap: '20px' }}>
         <div style={{ borderBottom: '2px solid rgba(36, 97, 143, 0.25)', paddingBottom: '12px' }}>
           <h3 className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1E4E79' }}>
             {MED02_REPORT.title}

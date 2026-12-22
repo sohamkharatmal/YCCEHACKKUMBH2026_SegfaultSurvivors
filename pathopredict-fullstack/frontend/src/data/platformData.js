@@ -64,11 +64,11 @@ export const PLATFORM_MODULES = [
     tag: 'KINETIC MODEL',
     icon: 'Activity',
     description:
-      'Simulate illustrative host-pathogen compartmental kinetics under configurable replication and immune-response parameters.',
+      'Simulate host-pathogen compartmental kinetics under configurable replication and immune-response parameters.',
     capabilities: [
       'Adjustable viral replication & clearance rates',
       'Real-time compartmental trajectory plotting',
-      'Exploratory progression comparison',
+      'Progression trajectory comparison',
     ],
   },
   {

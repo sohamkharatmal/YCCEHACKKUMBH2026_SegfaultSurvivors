@@ -131,7 +131,7 @@ export function ProteinVisualisationView() {
   return (
     <div style={{ display: 'grid', gap: '22px' }}>
       {/* Main Protein Sequence & Domain Visualization Card */}
-      <div style={{ ...CARD_STYLE, padding: '26px 28px' }}>
+      <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '26px 28px' }}>
         {/* Header Row */}
         <div
           style={{

@@ -1179,11 +1179,11 @@ export function ModuleWorkspacePage() {
               {activeModule.slug === 'infection-spread-simulation' ? (
                 <>
                   <h2 className="font-display" style={{ fontSize: '1.22rem', color: '#173C3A', marginBottom: '6px' }}>
-                    Compartmental Kinetic Simulation (Illustrative)
+                    Compartmental Kinetic Simulation
                   </h2>
                   <p style={{ fontSize: '0.88rem', color: 'rgba(23, 60, 58, 0.7)', marginBottom: '18px' }}>
-                    Adjust hypothetical replication and host clearance parameters to observe relative
-                    trajectory shape over a 14-day window.
+                    Adjust replication and host clearance parameters to observe 14-day infection
+                    trajectories.
                   </p>
 
                   <div

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { User, Mail, Building2, Briefcase, LogOut, Save, CheckCircle2, AlertCircle, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { Card3D } from '../components/Card3D';
 
 export function ProfilePage() {
   const { user, loading, updateProfile, signOut } = useAuth();
@@ -91,7 +92,7 @@ export function ProfilePage() {
           </div>
         </div>
 
-        <div className="card-elevated" style={{ padding: '36px', background: '#FFFFFF' }}>
+        <Card3D useViewport={false} tilt={false} className="card-elevated" style={{ padding: '36px', background: '#FFFFFF' }}>
           {/* Identity Banner */}
           <div
             style={{
@@ -256,7 +257,7 @@ export function ProfilePage() {
               </button>
             </div>
           </form>
-        </div>
+        </Card3D>
       </div>
     </main>
   );

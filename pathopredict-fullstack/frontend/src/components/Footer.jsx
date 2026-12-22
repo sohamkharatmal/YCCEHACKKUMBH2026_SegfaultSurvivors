@@ -61,8 +61,7 @@ export function Footer() {
               “Exploring Pathogens. Understanding Biology.”
             </p>
             <p style={{ color: 'rgba(234, 245, 241, 0.78)', fontSize: '0.92rem', lineHeight: 1.65 }}>
-              A computational pathogen research platform uniting sequence analysis, organ tropism
-              exploration, and interactive 3D biological visualisation.
+              Sequence analysis, organ tropism mapping, and 3D pathogen visualisation.
             </p>
           </div>
 
@@ -115,20 +114,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Research Disclaimer */}
-          <div>
-            <h4
-              className="font-display"
-              style={{ fontSize: '0.98rem', color: '#BDE5DC', marginBottom: '16px', fontWeight: 700 }}
-            >
-              Research Scope
-            </h4>
-            <p style={{ color: 'rgba(234, 245, 241, 0.76)', fontSize: '0.88rem', lineHeight: 1.65 }}>
-              Built for computational biology exploration, sequence analysis, and interactive 3D
-              pathogen research workflows.
-            </p>
           </div>
         </div>
 

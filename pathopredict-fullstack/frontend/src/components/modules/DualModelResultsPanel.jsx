@@ -123,7 +123,7 @@ export function DualModelResultsPanel({ modelResult }) {
 
       {/* Record Selector if Multi-FASTA */}
       {rows.length > 1 && (
-        <div style={{ ...CARD_BASE, padding: '14px 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_BASE, padding: '14px 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           <span className="mono-tag" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#075B55' }}>
             INSPECT RECORD ({rows.length}):
           </span>

@@ -140,6 +140,13 @@ button {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-glass-dark);
   box-shadow: 0 20px 44px rgba(7, 91, 85, 0.3);
+  transform: perspective(1100px) translate3d(0, 0, 0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-dark:hover {
+  transform: perspective(1100px) translate3d(0, -4px, 12px);
+  box-shadow: 0 28px 56px -12px rgba(4, 34, 30, 0.42);
 }
 
 .card-elevated {
@@ -147,13 +154,45 @@ button {
   border: 1px solid var(--border-mint);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+  will-change: transform, box-shadow;
 }
 
 .card-elevated:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card);
-  border-color: rgba(8, 127, 115, 0.32);
+  transform: perspective(1100px) translate3d(0, -8px, 24px) rotateX(1.6deg) scale(1.014);
+  box-shadow:
+    0 26px 52px -18px rgba(7, 91, 85, 0.26),
+    0 12px 24px -10px rgba(8, 127, 115, 0.14),
+    0 0 0 1px rgba(94, 234, 212, 0.32);
+  border-color: rgba(8, 127, 115, 0.36);
+}
+
+.card-elevated:active {
+  transform: perspective(1100px) translate3d(0, -3px, 10px) scale(1.005);
+}
+
+.card-3d-pop {
+  transform-style: preserve-3d;
+  transform: perspective(1100px) translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.card-3d-pop:hover {
+  transform: perspective(1100px) translate3d(0, -8px, 24px) rotateX(1.6deg) scale(1.014) !important;
+  box-shadow:
+    0 26px 52px -18px rgba(7, 91, 85, 0.28),
+    0 12px 24px -10px rgba(8, 127, 115, 0.16),
+    0 0 0 1px rgba(94, 234, 212, 0.35) !important;
+  border-color: rgba(8, 127, 115, 0.36) !important;
 }
 
 /* Buttons */
@@ -308,6 +347,14 @@ select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .card-elevated,
+  .card-elevated:hover,
+  .card-elevated:active,
+  .card-3d-pop,
+  .card-3d-pop:hover {
+    transform: none !important;
+    transition: none !important;
+  }
   .input-field:hover,
   .input-field:focus,
   input[type="text"]:hover,

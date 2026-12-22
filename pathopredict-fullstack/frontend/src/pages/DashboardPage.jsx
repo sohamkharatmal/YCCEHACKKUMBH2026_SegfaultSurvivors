@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowRight, Dna, Activity, Scan, Box, ShieldCheck, User, LogOut } from 'lucide-react';
+import { ArrowRight, Dna, Activity, Scan, Box, ShieldCheck, FileBarChart, User, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PLATFORM_MODULES } from '../data/platformData';
+import { Card3D } from '../components/Card3D';
 
 const iconMap = {
   Dna,
@@ -10,6 +11,7 @@ const iconMap = {
   Activity,
   Box,
   ShieldCheck,
+  FileBarChart,
 };
 
 export function DashboardPage() {
@@ -98,11 +100,13 @@ export function DashboardPage() {
             gap: '20px',
           }}
         >
-          {PLATFORM_MODULES.map((mod) => {
+          {PLATFORM_MODULES.map((mod, idx) => {
             const Icon = iconMap[mod.icon] || Dna;
             return (
-              <div
+              <Card3D
                 key={mod.slug}
+                delay={idx * 0.06}
+                useViewport={false}
                 className="card-elevated"
                 style={{
                   padding: '26px',
@@ -138,7 +142,7 @@ export function DashboardPage() {
                   Explore Module
                   <ArrowRight size={15} />
                 </Link>
-              </div>
+              </Card3D>
             );
           })}
         </div>

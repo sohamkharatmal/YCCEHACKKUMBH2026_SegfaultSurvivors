@@ -441,7 +441,7 @@ export function InfectionSpreadSimulationView() {
         }}
       >
         {/* Left: Infection Dynamics Graph (RK4 ODE Solver) */}
-        <div style={{ ...CARD_STYLE, padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <h3 className="font-display" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#173C3A' }}>
@@ -683,7 +683,7 @@ export function InfectionSpreadSimulationView() {
         </div>
 
         {/* Right: Interactive Human Organ Visualization */}
-        <div style={{ ...CARD_STYLE, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
             <div>
               <h3 className="font-display" style={{ fontSize: '1.12rem', fontWeight: 700, color: '#173C3A' }}>
@@ -858,7 +858,7 @@ export function InfectionSpreadSimulationView() {
         }}
       >
         {/* Column 1: 6 Adjustable Simulation Parameter Sliders */}
-        <div style={{ ...CARD_STYLE, padding: '24px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <Sliders size={17} color="#087F73" />
             <h3 className="font-display" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#173C3A' }}>
@@ -952,7 +952,7 @@ export function InfectionSpreadSimulationView() {
         </div>
 
         {/* Column 2: Bloodstream-Centered Organ-to-Organ Transfer */}
-        <div style={{ ...CARD_STYLE, padding: '24px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <ArrowLeftRight size={17} color="#087F73" />
             <h3 className="font-display" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#173C3A' }}>
@@ -1054,7 +1054,7 @@ export function InfectionSpreadSimulationView() {
         </div>
 
         {/* Column 3: Simulation Summary & CSV Export */}
-        <div style={{ ...CARD_STYLE, padding: '24px', display: 'grid', gap: '14px' }}>
+        <div className="card-3d-pop" style={{ ...CARD_STYLE, padding: '24px', display: 'grid', gap: '14px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>

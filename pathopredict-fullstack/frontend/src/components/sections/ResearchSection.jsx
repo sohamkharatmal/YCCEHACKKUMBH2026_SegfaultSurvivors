@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { GitBranch, Network, Shield } from 'lucide-react';
 import { RESEARCH_AREAS } from '../../data/platformData';
+import { Card3D } from '../Card3D';
 
 const iconMap = {
   GitBranch,
@@ -23,8 +23,7 @@ export function ResearchSection() {
           <span className="eyebrow">Research &amp; Innovation</span>
           <h2 className="section-title">Scientific Domains of Exploration</h2>
           <p className="section-subtitle">
-            PathoPredict supports exploratory computational research across three foundational
-            pillars of pathogen biology.
+            Three core pillars of pathogen biology and target analysis.
           </p>
         </div>
 
@@ -38,12 +37,10 @@ export function ResearchSection() {
           {RESEARCH_AREAS.map((area, idx) => {
             const Icon = iconMap[area.icon] || GitBranch;
             return (
-              <motion.article
+              <Card3D
                 key={area.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                as="article"
+                delay={idx * 0.08}
                 className="card-elevated"
                 style={{
                   padding: '32px 28px',
@@ -112,7 +109,7 @@ export function ResearchSection() {
                 >
                   Focus: {area.focus}
                 </div>
-              </motion.article>
+              </Card3D>
             );
           })}
         </div>

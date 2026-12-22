@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { UploadCloud, GitCompare, HeartPulse, Eye, ArrowRight } from 'lucide-react';
 import { HOW_IT_WORKS_STEPS } from '../../data/platformData';
+import { Card3D } from '../Card3D';
 
 const iconMap = {
   UploadCloud,
@@ -18,8 +18,7 @@ export function HowItWorks() {
           <span className="eyebrow">Workflow</span>
           <h2 className="section-title">How It Works</h2>
           <p className="section-subtitle">
-            A structured four-step computational workflow from genetic sequence input to interactive
-            biological visualisation.
+            From FASTA sequence input to 3D structural and kinetic analysis.
           </p>
         </div>
 
@@ -35,12 +34,10 @@ export function HowItWorks() {
           {HOW_IT_WORKS_STEPS.map((item, idx) => {
             const Icon = iconMap[item.icon] || UploadCloud;
             return (
-              <motion.div
+              <Card3D
                 key={item.step}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                delay={idx * 0.08}
+                className="card-elevated"
                 style={{
                   position: 'relative',
                   background: '#EAF5F1',
@@ -116,7 +113,7 @@ export function HowItWorks() {
                     <ArrowRight size={14} />
                   </div>
                 )}
-              </motion.div>
+              </Card3D>
             );
           })}
         </div>

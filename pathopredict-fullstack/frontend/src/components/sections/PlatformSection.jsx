@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Dna, Scan, Activity, Box, ShieldCheck, ArrowRight } from 'lucide-react';
 import { PLATFORM_MODULES } from '../../data/platformData';
+import { Card3D } from '../Card3D';
 
 const iconMap = {
   Dna,
@@ -24,8 +24,8 @@ export function PlatformSection() {
           <span className="eyebrow">Platform &amp; Capabilities</span>
           <h2 className="section-title">Six Integrated Research Modules</h2>
           <p className="section-subtitle">
-            Each computational module provides dedicated analytical views for sequence inspection,
-            receptor tropism, kinetic simulation, and structural protein exploration.
+            Dedicated modules for sequence inspection, receptor tropism, kinetic simulation, and
+            3D structural exploration.
           </p>
         </div>
 
@@ -39,12 +39,10 @@ export function PlatformSection() {
           {PLATFORM_MODULES.map((mod, idx) => {
             const Icon = iconMap[mod.icon] || Dna;
             return (
-              <motion.article
+              <Card3D
                 key={mod.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                as="article"
+                delay={idx * 0.06}
                 className="card-elevated"
                 style={{
                   padding: '30px',
@@ -145,7 +143,7 @@ export function PlatformSection() {
                   Explore
                   <ArrowRight size={16} />
                 </Link>
-              </motion.article>
+              </Card3D>
             );
           })}
         </div>

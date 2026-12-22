@@ -166,9 +166,8 @@ export function HeroSection() {
                 textShadow: '0 2px 14px rgba(4, 34, 30, 0.35)',
               }}
             >
-              PathoPredict integrates genomic sequence analysis and interactive biological
-              visualisation to explore pathogen mutations, host organ susceptibility, and
-              infection progression.
+              Explore pathogen mutations, host organ susceptibility, protein structure, and
+              infection dynamics in one workspace.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>

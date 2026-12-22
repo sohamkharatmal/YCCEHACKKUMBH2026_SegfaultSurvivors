@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Mail, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { DnaLogo } from '../components/DnaLogo';
+import { Card3D } from '../components/Card3D';
 
 export function LoginPage() {
   const { user, signIn, resetPassword } = useAuth();
@@ -81,7 +82,9 @@ export function LoginPage() {
         padding: '48px 20px',
       }}
     >
-      <div
+      <Card3D
+        useViewport={false}
+        tilt={false}
         className="card-elevated"
         style={{
           width: '100%',
@@ -305,7 +308,7 @@ export function LoginPage() {
             Sign Up
           </Link>
         </div>
-      </div>
+      </Card3D>
     </main>
   );
 }
