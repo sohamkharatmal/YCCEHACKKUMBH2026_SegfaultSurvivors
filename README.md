@@ -340,7 +340,9 @@ The launcher is intended to start both development services.
 
 ---
 
-## 9. Backend API Endpoints
+## 9. Backend API Endpoints and Database Planning
+
+The proposed Supabase and PostgreSQL database will manage FASTA uploads, analysis results, and generated reports.
 
 The FastAPI backend provides the following endpoints:
 
@@ -439,5 +441,3 @@ The project is presented strictly as an educational and experimental research in
 **Developed by Team Segfault Survivors | HackKumbh 2026**
 
 **Project MED-02 – PathoPredict**
-### Database Planning
-The proposed Supabase and PostgreSQL database will manage FASTA uploads, analysis results, and generated reports.
