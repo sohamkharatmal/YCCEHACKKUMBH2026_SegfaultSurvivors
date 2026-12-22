@@ -105,10 +105,6 @@ export function DualModelResultsPanel({ modelResult }) {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-          <span className="mono-tag" style={{ fontSize: '0.72rem', color: '#BDE5DC', background: 'rgba(255,255,255,0.1)', padding: '5px 10px', borderRadius: '999px' }}>
-            <Cpu size={12} style={{ verticalAlign: '-2px', marginRight: '5px' }} />
-            mode: {modelResult.embeddingMode}
-          </span>
           <button
             type="button"
             onClick={handleDownloadPdf}
@@ -149,13 +145,13 @@ export function DualModelResultsPanel({ modelResult }) {
       )}
 
       {/* ==================== MODEL 1: Sohaaam/predict_virus ==================== */}
-      <div style={CARD_BASE}>
+      <div className="card-3d-pop" style={CARD_BASE}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', marginBottom: '4px' }}>
               <ShieldAlert size={16} color="#087F73" />
               <span className="mono-tag" style={{ fontSize: '0.73rem', fontWeight: 700, color: '#087F73' }}>
-                MODEL 1 · HUGGING FACE: Sohaaam/predict_virus (med02_ensemble.joblib)
+                IMMUNE-ESCAPE &amp; THREAT SCORING
               </span>
             </div>
             <h2 className="font-display" style={{ fontSize: '1.26rem', color: '#173C3A', fontWeight: 800 }}>
@@ -369,22 +365,21 @@ export function DualModelResultsPanel({ modelResult }) {
       </div>
 
       {/* ==================== MODEL 2: Sohaaam/tropimodel (5 ORGAN TYPES) ==================== */}
-      <div style={CARD_BASE}>
+      <div className="card-3d-pop" style={CARD_BASE}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', marginBottom: '4px' }}>
               <Scan size={16} color="#087F73" />
               <span className="mono-tag" style={{ fontSize: '0.73rem', fontWeight: 700, color: '#087F73' }}>
-                MODEL 2 · HUGGING FACE: Sohaaam/tropimodel (tropical.joblib)
+                5-ORGAN TROPISM PROFILE
               </span>
             </div>
             <h2 className="font-display" style={{ fontSize: '1.26rem', color: '#173C3A', fontWeight: 800 }}>
-              5-Type Organ Tropism Probability Calculation
+              Organ Tropism Probability
             </h2>
             <p style={{ fontSize: '0.84rem', color: 'rgba(23,60,58,0.7)', marginTop: '4px' }}>
-              Probabilities across all 5 tropism types (<strong>CNS</strong>, <strong>Nasal</strong>,{' '}
-              <strong>Lungs</strong>, <strong>Liver</strong>, <strong>Intestine</strong>) from 5-fold{' '}
-              LogisticRegression heads + Platt calibration ({model2?.backbone || 'esm2_t33_650M_UR50D'}).
+              Predicted tropism across <strong>CNS</strong>, <strong>Nasal</strong>,{' '}
+              <strong>Lungs</strong>, <strong>Liver</strong>, and <strong>Intestine</strong>.
             </p>
           </div>
 

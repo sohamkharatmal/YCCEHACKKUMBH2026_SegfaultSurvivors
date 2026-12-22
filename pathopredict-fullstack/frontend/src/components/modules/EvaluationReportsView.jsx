@@ -254,7 +254,7 @@ export function EvaluationReportsView() {
       >
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>AUROC <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>AUROC</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.auroc.toFixed(3)}</div>
             <div style={kpiDesc}>Area under ROC curve</div>
           </div>
@@ -263,7 +263,7 @@ export function EvaluationReportsView() {
 
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>RECALL <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>RECALL</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.recallPct}%</div>
             <div style={kpiDesc}>{evalMetrics.tp}/{EVAL_METADATA.positivesTotal} concerning caught</div>
           </div>
@@ -272,7 +272,7 @@ export function EvaluationReportsView() {
 
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>PRECISION <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>PRECISION</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.precisionPct}%</div>
             <div style={kpiDesc}>{evalMetrics.fp} false positives</div>
           </div>
@@ -281,7 +281,7 @@ export function EvaluationReportsView() {
 
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>F1 SCORE <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>F1 SCORE</div>
             <div className="font-display" style={kpiNum}>{evalMetrics.f1Pct}%</div>
             <div style={kpiDesc}>Harmonic mean balance</div>
           </div>
@@ -290,7 +290,7 @@ export function EvaluationReportsView() {
 
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>TOTAL EVAL SAMPLES <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>TOTAL EVAL SAMPLES</div>
             <div className="font-display" style={kpiNum}>{EVAL_METADATA.testCount}</div>
             <div style={kpiDesc}>{EVAL_METADATA.positivesTotal} concerning · {EVAL_METADATA.negativesTotal} neutral</div>
           </div>
@@ -299,7 +299,7 @@ export function EvaluationReportsView() {
 
         <div style={kpiCardStyle}>
           <div>
-            <div className="mono-tag" style={kpiLabel}>VS RANDOM BASELINE <span style={demoMini}>DEMO</span></div>
+            <div className="mono-tag" style={kpiLabel}>VS RANDOM BASELINE</div>
             <div className="font-display" style={kpiNum}>+{evalMetrics.aurocLift}</div>
             <div style={kpiDesc}>+{evalMetrics.aurocLiftPct}% AUROC lift</div>
           </div>

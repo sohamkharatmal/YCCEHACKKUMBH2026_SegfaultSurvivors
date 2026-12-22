@@ -611,7 +611,7 @@ export function InfectionSpreadSimulationView() {
                 fill="rgba(23, 60, 58, 0.7)"
                 transform={`rotate(-90 14 ${chartData.pad.top + chartData.plotH / 2})`}
               >
-                Simulated Pathogen Load
+                Pathogen Load
               </text>
               <text
                 x={chartData.pad.left + chartData.plotW / 2}
@@ -1097,7 +1097,7 @@ export function InfectionSpreadSimulationView() {
           <div style={{ background: '#F4FAF8', border: '1px solid rgba(8, 127, 115, 0.16)', borderRadius: '12px', padding: '12px 14px', fontSize: '0.8rem', color: '#173C3A', lineHeight: 1.5 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#075B55', marginBottom: '4px' }}>
               <CheckCircle2 size={14} />
-              Overall Simulated Trend
+              Overall Trend
             </div>
             <div>{simResult.summary.trendLabel}</div>
           </div>

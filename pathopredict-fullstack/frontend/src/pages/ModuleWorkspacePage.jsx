@@ -546,58 +546,9 @@ export function ModuleWorkspacePage() {
                     Upload FASTA Sequence
                   </h2>
                   <p style={{ fontSize: '0.9rem', color: 'rgba(23, 60, 58, 0.72)' }}>
-                    Upload a <code>.fasta</code> or <code>.fa</code> file to run both Hugging Face models sequentially:{' '}
-                    <strong>1. predict_virus</strong> &rarr; <strong>2. tropimodel (5 organ types)</strong>.
+                    Upload a <code>.fasta</code> or <code>.fa</code> file or select a sample sequence to analyse.
                   </p>
                 </div>
-
-                {/* Live Backend Model Status Pill */}
-                <span
-                  className="mono-tag"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '7px',
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    fontSize: '0.73rem',
-                    fontWeight: 700,
-                    background:
-                      backendStatus.status === 'ok'
-                        ? '#EAF5F1'
-                        : backendStatus.status === 'checking'
-                          ? '#F1F5F9'
-                          : '#FEF2F2',
-                    color:
-                      backendStatus.status === 'ok'
-                        ? '#075B55'
-                        : backendStatus.status === 'checking'
-                          ? '#475569'
-                          : '#991B1B',
-                    border: `1px solid ${
-                      backendStatus.status === 'ok' ? 'rgba(8,127,115,0.28)' : 'rgba(220,38,38,0.25)'
-                    }`,
-                  }}
-                >
-                  <span
-                    style={{
-                      width: '8px',
-                      height: '8px',
-                      borderRadius: '50%',
-                      background:
-                        backendStatus.status === 'ok'
-                          ? '#10B981'
-                          : backendStatus.status === 'checking'
-                            ? '#94A3B8'
-                            : '#DC2626',
-                    }}
-                  />
-                  {backendStatus.status === 'ok'
-                    ? 'Both HF Models Online'
-                    : backendStatus.status === 'checking'
-                      ? 'Checking Backend...'
-                      : 'Backend Offline'}
-                </span>
               </div>
 
               {/* Quick Sample FASTA Presets */}
@@ -783,12 +734,12 @@ export function ModuleWorkspacePage() {
                 {isAnalyzing ? (
                   <>
                     <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} />
-                    Running Model 1 (predict_virus) &amp; Model 2 (tropimodel)...
+                    Running Sequence &amp; Tropism Analysis...
                   </>
                 ) : (
                   <>
                     <Play size={17} />
-                    Run Full Dual-Model Analysis
+                    Run Analysis
                   </>
                 )}
               </button>
@@ -811,7 +762,7 @@ export function ModuleWorkspacePage() {
                   </h2>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#087F73', fontSize: '0.84rem', fontWeight: 600 }}>
                     <CheckCircle2 size={16} />
-                    Calculated from Uploaded FASTA
+                    Uploaded FASTA
                   </span>
                 </div>
 
